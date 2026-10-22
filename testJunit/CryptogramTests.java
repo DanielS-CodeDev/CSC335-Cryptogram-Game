@@ -15,7 +15,7 @@
 import model.CryptogramModel;
 import org.junit.jupiter.api.Test;
 import controller.CryptogramController;
-import controller.UserController;
+import controller.CryptogramTextView;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.MethodOrderer;
@@ -40,7 +40,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		assertTrue(testUserController.processCommands("M = A"));	
@@ -58,7 +58,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		assertTrue(testUserController.processCommands("replace m by a"));	
@@ -75,7 +75,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		assertFalse(testUserController.processCommands("M = 1"));	
@@ -92,7 +92,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		assertFalse(testUserController.processCommands("aa = Z"));	
@@ -109,7 +109,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		assertFalse(testUserController.processCommands("replace P by E extra"));	
@@ -126,7 +126,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		assertFalse(testUserController.processCommands("ReePpplace"));	
@@ -160,7 +160,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		assertFalse(testUserController.processCommands("Z = A"));	
@@ -194,7 +194,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		assertTrue(testUserController.processCommands("freq"));	
@@ -238,7 +238,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 		
 		String actualOutput = "";
@@ -269,7 +269,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		assertTrue(testUserController.processCommands("hint"));	
@@ -331,7 +331,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 
 		testUserController.processCommands("help");	
@@ -356,7 +356,7 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		UserController testUserController = new UserController(
+		CryptogramTextView testUserController = new CryptogramTextView(
 											testCryptoControl, encryptedQuote);
 		testUserController.processCommands("exit");	
 	}

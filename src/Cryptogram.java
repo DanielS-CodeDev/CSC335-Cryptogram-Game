@@ -10,7 +10,7 @@
 
 import model.CryptogramModel;
 import controller.CryptogramController;
-import controller.UserController;
+import controller.CryptogramTextView;
 import java.util.Scanner;
 
 public class Cryptogram {
@@ -41,7 +41,7 @@ public class Cryptogram {
 	 * Game loop.
 	 * 
 	 * <p>Loops until user correctly decrypts the encrypted String. Uses the
-	 * {@link controller.UserController#userInput(Scanner inputScanner)} method
+	 * {@link controller.CryptogramTextView#userInput(Scanner inputScanner)} method
 	 * to process input. User is  prompted to enter specific commands to solve
 	 * the encrypted Quote.</p>
 	 * 
@@ -52,7 +52,7 @@ public class Cryptogram {
 		
 		// Get and then Print out the encrypted quote to start
 		String encryptedQuote = crypControl.getEncryptedQuote();
-		UserController userControlObj = new UserController(crypControl, 
+		CryptogramTextView userControlObj = new CryptogramTextView(crypControl, 
 																encryptedQuote);
 		
 		// Print the initial status at the start of the game

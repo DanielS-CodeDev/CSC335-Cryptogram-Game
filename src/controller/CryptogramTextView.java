@@ -11,7 +11,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class UserController {
+public class CryptogramTextView {
 	
 	/**
 	 * Enumerated type to hold types of commands for the game which is used for
@@ -38,7 +38,7 @@ public class UserController {
 	 * @param cryptoController A CryptogramController to help define a field.
 	 * @param encryptedQuote A String that holds the encrypted Quote.
 	 */
-	public UserController(CryptogramController cryptoController, 
+	public CryptogramTextView(CryptogramController cryptoController, 
 														String encryptedQuote) {
 		this.cryptoController = cryptoController;
 		this.encryQuote = encryptedQuote;
