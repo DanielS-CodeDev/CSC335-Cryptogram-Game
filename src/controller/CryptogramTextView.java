@@ -201,31 +201,33 @@ public class CryptogramTextView {
 	 * Checks to see if the input for the replace command is just a single
 	 * alphabetical letter.
 	 * 
-	 * <p>Loops over the a {@code String[]} array which will have two values.
-	 * It will be the two inputs for the replacement command. It checks if they
-	 * are only one character long and is a alphabetical letter.</p>
+	 * <p>Method assumes that the {@code String[]} has at least one element in
+	 * it. Methods calls {@link CryptogramController#isSingleChar()} and
+	 * {@link CryptogramController#isLetter()} to check the input. Method does
+	 * print the corresponding error messages.</p>
 	 * 
 	 * @param input A {@codeString[]} that holds both replace command inputs.
-	 * 
 	 * @return A boolean. True if input is valid. False if input is not valid.
-	 */
+	 */	
 	private boolean checkReplaceInput(String[] input) {
 		
-		for (int i = 0; i < input.length; i++) {
-		
-			// If they enter more than one character send message, return false
-			if ((input[i].length() > 1) || (input[i].length() == 0)) {
-				System.out.println("Only ENTER one letter.");
-				return false;
-			}
-			Character charInput = input[i].charAt(0); // Convert to Character
-			
-			// If Character is not a Letter send message then return false
-			if (!(Character.isAlphabetic(charInput))) {
-				System.out.println("Must ENTER a alphabetical letter.");
-				return false;
-			}
+		// Check to see if each String input is a single character
+		if (!cryptoController.isSingleChar(input)) {
+			System.out.println("Only ENTER one letter.");
+			return false; // means the input is invalid
 		}
-		return true; // Passes corner cases so return true
+		
+		// Convert String array to character array since isLetter takes char[]
+		String joinedStrArr = String.join("", input);
+		char[] inputCharArr = joinedStrArr.toCharArray();
+		
+		if (!cryptoController.isLetter(inputCharArr)) {
+			System.out.println("Must ENTER a alphabetical letter.");
+			return false; // means the input is invalid
+		}
+		
+		return true; // Means input is valid
 	}
+	
+	
 }

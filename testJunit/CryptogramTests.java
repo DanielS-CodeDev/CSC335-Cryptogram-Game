@@ -342,15 +342,81 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 7: Runs the exit command.
+	 * Test Case 7: Runs the {@link CryptogramController#isLetter()} method with
+	 * valid inputs (alphabetical letters) that should return true. 
+	 */
+	@Test
+	@Order(17)
+	void test7() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+	
+		char[] testInput = {'a', 'b'}; // Test with true letters
+		assertEquals(true, testCryptoControl.isLetter(testInput));
+	}
+	
+	/**
+	 * Test Case 7.1: Runs the {@link CryptogramController#isLetter()} method
+	 * with invalid inputs (alphabetical letters with non ones) that should
+	 * return false. 
+	 */
+	@Test
+	@Order(18)
+	void test7_1() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+	
+		char[] testInput = {'a', '1', 'b'}; // invalid inputted letters
+		assertEquals(false, testCryptoControl.isLetter(testInput));
+	}
+	
+	/**
+	 * Test Case 8: Runs the {@link CryptogramController#isSingleChar()} method
+	 * with valid inputs (Strings of length 1) that should return true. 
+	 */
+	@Test
+	@Order(19)
+	void test8() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+	
+		String[] testInput = {"a", "1", "b"}; // test with valid input
+		assertEquals(true, testCryptoControl.isSingleChar(testInput));
+	}
+	
+	/**
+	 * Test Case 8.1: Runs the {@link CryptogramController#isSingleChar()}
+	 * method with invalid inputs (Strings that are not length 1) that should 
+	 * return false. 
+	 */
+	@Test
+	@Order(20)
+	void test8_1() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+	
+		String[] testInput = {"a", "1", "bb"}; // test with invalid input
+		assertEquals(false, testCryptoControl.isSingleChar(testInput));
+	}
+	
+	/**
+	 * Test Case 9: Runs the exit command.
 	 * 
 	 * <p>It may seem that this test case fails but it does not since the
 	 * program uses {@code System.exit(0)} it kills the program so the test
 	 * cases end as well.</p>
 	 */
 	@Test
-	@Order(17)
-	void test7() {
+	@Order(21)
+	void test9() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
@@ -360,4 +426,7 @@ class CryptogramTests {
 											testCryptoControl, encryptedQuote);
 		testUserController.processCommands("exit");	
 	}
+	
+	
+	
 }

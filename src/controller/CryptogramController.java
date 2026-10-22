@@ -121,6 +121,48 @@ public class CryptogramController {
 	}
 	
 	/**
+	 * Checks if input {@code String[]} contains Strings that are length 1.
+	 * 
+	 * <p>Is used to check the replacement command input.</p>
+	 * 
+	 * @param input A {@code String[]} that holds Strings that will be checked.
+	 * @return A boolean. True if every String in {@code String[]} is length 1.
+	 * False if at least one String is not length 1.
+	 */
+	public boolean isSingleChar(String[] input) {
+		
+		// Loop through the String[]
+		for (int i = 0; i < input.length; i++) {
+		
+			if (input[i].length() != 1) {
+				return false; // At least one input is not length 1
+			}
+		}
+		return true; // Each input is length 1
+	}
+	
+	/**
+	 * Checks if the input is an alphabetical letter.
+	 * 
+	 * <p>Is used to check the replacement command input.</p>
+	 * 
+	 * @param input A {@code char[]} that holds characters used as input.
+	 * @return A boolean, true if the characters in input are alphabetical
+	 * letters. False if at least one of then is not an alphabetical letter.
+	 */
+	public boolean isLetter(char[] input) {
+		
+		// Loops through input char by char
+		for (int i = 0; i < input.length; i++) {
+			
+			if (!(Character.isAlphabetic(input[i]))) {
+				return false; // Character is not a letter
+			}
+		}
+		return true; // both characters in 'input' are letters
+	}
+	
+	/**
 	 * Executes the frequency command which prints out the letter and the number
 	 * (frequency) of letters in the encrypted quote.
 	 * 
