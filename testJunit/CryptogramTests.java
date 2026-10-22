@@ -39,9 +39,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		assertTrue(testUserController.processCommands("M = A"));	
 	}
@@ -57,9 +56,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		assertTrue(testUserController.processCommands("replace m by a"));	
 	}
@@ -74,9 +72,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		assertFalse(testUserController.processCommands("M = 1"));	
 	}
@@ -91,9 +88,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		assertFalse(testUserController.processCommands("aa = Z"));	
 	}
@@ -108,9 +104,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		assertFalse(testUserController.processCommands("replace P by E extra"));	
 	}
@@ -125,9 +120,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		assertFalse(testUserController.processCommands("ReePpplace"));	
 	}
@@ -159,9 +153,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		assertFalse(testUserController.processCommands("Z = A"));	
 	}
@@ -193,9 +186,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		assertTrue(testUserController.processCommands("freq"));	
 	}
@@ -237,9 +229,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 		
 		String actualOutput = "";
 		testUserController.processCommands("V = Z"); // Put incorrect answer
@@ -268,9 +259,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		assertTrue(testUserController.processCommands("hint"));	
 	}
@@ -330,9 +320,8 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 
 		testUserController.processCommands("help");	
 		assertTrue(true, "Help command was printed.");
@@ -408,11 +397,10 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 9: Runs the exit command.
-	 * 
-	 * <p>It may seem that this test case fails but it does not since the
-	 * program uses {@code System.exit(0)} it kills the program so the test
-	 * cases end as well.</p>
+	 * Test Case 9: Runs the 
+	 * {@link CryptogramController#isReplacementOption()} method with valid
+	 * input (String that is capitalized with a single letter) that should
+	 * return true. 
 	 */
 	@Test
 	@Order(21)
@@ -421,9 +409,43 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		String encryptedQuote = testCryptoControl.getEncryptedQuote();
-		CryptogramTextView testUserController = new CryptogramTextView(
-											testCryptoControl, encryptedQuote);
+	
+		assertEquals(true, testCryptoControl.isReplacementOption("A"));
+	}
+	
+	/**
+	 * Test Case 9.1: Runs the 
+	 * {@link CryptogramController#isReplacementOption()} method with valid
+	 * input (String that is capitalized with a single letter) that should
+	 * return false when it is not in the encrypted quote. 
+	 */
+	@Test
+	@Order(22)
+	void test9_1() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+	
+		assertEquals(false, testCryptoControl.isReplacementOption("Z"));
+	}
+	
+	/**
+	 * Test Case 10: Runs the exit command.
+	 * 
+	 * <p>It may seem that this test case fails but it does not since the
+	 * program uses {@code System.exit(0)} it kills the program so the test
+	 * cases end as well.</p>
+	 */
+	@Test
+	@Order(23)
+	void test10() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		CryptogramTextView testUserController = new 
+										CryptogramTextView(testCryptoControl);
 		testUserController.processCommands("exit");	
 	}
 	

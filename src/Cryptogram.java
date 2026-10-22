@@ -51,9 +51,7 @@ public class Cryptogram {
 	public static void gameLoop(CryptogramController crypControl) {
 		
 		// Get and then Print out the encrypted quote to start
-		String encryptedQuote = crypControl.getEncryptedQuote();
-		CryptogramTextView userControlObj = new CryptogramTextView(crypControl, 
-																encryptedQuote);
+		CryptogramTextView userControlObj = new CryptogramTextView(crypControl);
 		
 		// Print the initial status at the start of the game
 		crypControl.printGameView();

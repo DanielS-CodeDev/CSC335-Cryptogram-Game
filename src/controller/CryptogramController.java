@@ -163,6 +163,24 @@ public class CryptogramController {
 	}
 	
 	/**
+	 * Checks if the user input of the encrypted letter they want to replace is
+	 * an option to replace or not.
+	 * 
+	 * <p>Is used to check the replacement command input. Method will work best
+	 * when the input is an upper case single letter so for the method to work
+	 * correctly it assumes that the parameter is a single letter that is
+	 * capitalized.</p>
+	 * 
+	 * @param inputLetter A String that is the encrypted letter a user wants to
+	 * replace.
+	 * @return A boolean, true that the inputLetter is in the encrypted quote
+	 * and false if it is not.
+	 */
+	public boolean isReplacementOption(String encrypInput) {
+		return getEncryptedQuote().contains(encrypInput);
+	}
+	
+	/**
 	 * Executes the frequency command which prints out the letter and the number
 	 * (frequency) of letters in the encrypted quote.
 	 * 

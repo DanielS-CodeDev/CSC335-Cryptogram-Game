@@ -22,13 +22,7 @@ public class CryptogramTextView {
 	/**
 	 * Instance of the CryptogramController.
 	 */
-	private CryptogramController cryptoController;
-	
-	/**
-	 * The encrypted quote the user needs to decrypt which is used to determine
-	 * if a user has the option to decrypt the letter they want.
-	 */
-	private String encryQuote;
+	private CryptogramController cryptoControl;
 	
 	/**
 	 * Constructor of the UserController class.
@@ -36,12 +30,9 @@ public class CryptogramTextView {
 	 * <p>Defines the fields of the class.</p>
 	 * 
 	 * @param cryptoController A CryptogramController to help define a field.
-	 * @param encryptedQuote A String that holds the encrypted Quote.
 	 */
-	public CryptogramTextView(CryptogramController cryptoController, 
-														String encryptedQuote) {
-		this.cryptoController = cryptoController;
-		this.encryQuote = encryptedQuote;
+	public CryptogramTextView(CryptogramController cryptoController) {
+		this.cryptoControl = cryptoController;
 	}
 	
 	/**
@@ -96,19 +87,19 @@ public class CryptogramTextView {
 					return processRepCmd(userCmdList);
 					
 				case FREQ:
-					this.cryptoController.freqCommand();
+					this.cryptoControl.freqCommand();
 					return true;
 					
 				case HINT:
-					this.cryptoController.hintCommand();
+					this.cryptoControl.hintCommand();
 					return true;
 					
 				case EXIT:
-					this.cryptoController.exitCommand();
+					this.cryptoControl.exitCommand();
 					return true;
 					
 				case HELP:
-					this.cryptoController.helpCommand();
+					this.cryptoControl.helpCommand();
 					return true;
 					
 				default:
@@ -171,22 +162,26 @@ public class CryptogramTextView {
 		// Check if 3rd word is "BY" and length of command is 4 chunks
 		if ((userCmdList.size() == 4) && userCmdList.get(2).equals("BY")) {
 			
+			// Get the encrypted letter and the user's replacement
 			String[] userLetters = {userCmdList.get(1), userCmdList.get(3)};
 			
-			// If user input is not correct return
+			// Validate the input, single alphabetical letters
 			if (!checkReplaceInput(userLetters)) {
 				return false;
 			}
 			
+			// Get the user's encrypted letter they want to change out
+			String encrypLetter = userCmdList.get(1);
+			
 			// Check if the letter the user wants to replace is even an option
-			if (!this.encryQuote.contains(userCmdList.get(1))) {
-				System.out.println("'" + userCmdList.get(1)
+			if (!this.cryptoControl.isReplacementOption(encrypLetter)) {
+				System.out.println("'" + encrypLetter
 											+ "' is not an option to decrypt.");
 				return false;
 			}
 
 			// Make the replacement
-			this.cryptoController.replaceCommand(userCmdList.get(1), 
+			this.cryptoControl.replaceCommand(userCmdList.get(1), 
 													userCmdList.get(3));
 			return true;
 		}
@@ -212,7 +207,7 @@ public class CryptogramTextView {
 	private boolean checkReplaceInput(String[] input) {
 		
 		// Check to see if each String input is a single character
-		if (!cryptoController.isSingleChar(input)) {
+		if (!cryptoControl.isSingleChar(input)) {
 			System.out.println("Only ENTER one letter.");
 			return false; // means the input is invalid
 		}
@@ -221,13 +216,11 @@ public class CryptogramTextView {
 		String joinedStrArr = String.join("", input);
 		char[] inputCharArr = joinedStrArr.toCharArray();
 		
-		if (!cryptoController.isLetter(inputCharArr)) {
+		if (!cryptoControl.isLetter(inputCharArr)) {
 			System.out.println("Must ENTER a alphabetical letter.");
 			return false; // means the input is invalid
 		}
 		
 		return true; // Means input is valid
 	}
-	
-	
 }
