@@ -66,16 +66,16 @@ public class CryptogramTextView {
 	 * @param typedCommand A String of what the user typed into the
 	 * terminal.
 	 * 
-	 * @return A boolean, true that a command was processed successfully, false
-	 * it was not.
+	 * @return A boolean flag to signal if the command was processed correctly
+	 * or not. True that the command was processed successfully else false.
 	 */
 	public boolean processCommands(String typedCommand) {
 		
-		// Split the command by white space
+		// Strip the command and split the command by a space
 		String[] userCmd = typedCommand.toUpperCase().strip().split(" ");
 		ArrayList<String> userCmdList = new ArrayList<>(Arrays.asList(userCmd));
 
-		// If true set alt relpace cmd to normal way cmd
+		// If true set alt replace way ('X = Y') to ('replace X by Y') way
 		if ((userCmdList.size() == 3) && userCmdList.get(1).equals("=")) {
 			userCmdList = setAltRepCmd(userCmdList);
 		}
