@@ -33,6 +33,36 @@ public class CryptogramTextView {
 	 */
 	public CryptogramTextView(CryptogramController cryptoController) {
 		this.cryptoControl = cryptoController;
+		
+	}
+	
+	/**
+	 * Game loop for the text version of the game.
+	 * 
+	 * <p>Loops until user correctly decrypts the encrypted String. Uses the
+	 * {@link #userInput(Scanner inputScanner)} method to process input. User is
+	 * prompted to enter specific commands to solve the encrypted quote.</p>
+	 * 
+	 */
+	public void gameLoop() {
+		
+		// Print the initial status at the start of the game
+		this.cryptoControl.printGameView();									// This will change when observer and observable is added
+		
+		// Create Scanner object
+		Scanner inputScanner = new Scanner(System.in);
+		
+		// Loop until the game is over
+		while (!this.cryptoControl.isGameOver()) {
+			
+			this.userInput(inputScanner); // Process User Input
+			
+			// Print game progress
+			this.cryptoControl.printGameView(); 							// This will change when observer and observable is added
+			
+		}
+		inputScanner.close(); // Close the inputScanner
+		System.out.println("\nYou got it!"); // Game finished message
 	}
 	
 	/**

@@ -29,12 +29,28 @@ public class Cryptogram {
 
 		// Create both Crypto Objects to set up the game
 		CryptogramModel cryptoModelObj = new CryptogramModel(0);
+		
+		
+		// Read in cmd line argument "-text"
+		
 		CryptogramController cryptoControlObj = new CryptogramController(
 																cryptoModelObj);
 		
+		// Need to create the text view object here
+		
+		
+		// Read in cmd line argument "-window"
+		
+		
+		
+		// Default to "-window" in no command entered
+		
+		
+		// Will remove what's below and add in a reader form the command line
+		
 		// Call the game loop method to start game Loop
-		gameLoop(cryptoControlObj);
-		System.out.println("\nYou got it!"); // Game finished message
+		//gameLoop(cryptoControlObj);
+		//System.out.println("\nYou got it!"); // Game finished message
 	}
 	
 	/**
@@ -48,7 +64,7 @@ public class Cryptogram {
 	 * @param crypControl A {@link controller.CryptogramController} class
 	 * instance used to get specific methods from the class.
 	 */
-	public static void gameLoop(CryptogramController crypControl) {
+	public static void gameLoopRemove(CryptogramController crypControl) {
 		
 		// Get and then Print out the encrypted quote to start
 		CryptogramTextView userControlObj = new CryptogramTextView(crypControl);

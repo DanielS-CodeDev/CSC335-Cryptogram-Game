@@ -33,7 +33,7 @@ public class CryptogramModel {
 	private String encryptedStr;
 	
 	/**
-	 * The game's quote that is not encrypted.
+	 * The game's quote that is not encrypted. That is all upper case.
 	 */
 	private String quote;
 	
