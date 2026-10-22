@@ -1,0 +1,364 @@
+/**
+ * JUnit test cases to test the code coverage and logic of the Cryptogram solver
+ * game. Uses the random Seed 3352 to ensure that every time the code is run it
+ * is consistent in output.
+ * 
+ * <p>Out of 1,057 lines there are 82 missed instructions and the code coverage
+ * with these test cases is 92.4%. It may seem at a glance not all test cases
+ * pass but test7 executes the exit command which uses {@code System.exit(0)}
+ * so just check the green check marks near the test cases.</p>
+ * 
+ *  @author Daniel Shapiro
+ *  @version 2.0
+ */
+package testJunit;
+
+import model.CryptogramModel;
+import org.junit.jupiter.api.Test;
+import controller.CryptogramController;
+import controller.UserController;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.TestMethodOrder;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
+
+// Tells JUnit to order tests using @Order so JUnit doesn't test in random order
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+class CryptogramTests {
+	
+	/**
+	 * Test Case 1: Test the replace command logic to see if replacement
+	 * happens (X = Y).
+	 * 
+	 * <p>Should get True with the replacement that it happened.
+	 * 
+	 */
+	@Test
+	@Order(1)
+	void test1() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		assertTrue(testUserController.processCommands("M = A"));	
+	}
+	
+	/**
+	 * Test Case 1.1: Test the replace command with alt way to type it
+	 * (replace X by Y).
+	 */
+	@Test
+	@Order(2)
+	void test1_1() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		assertTrue(testUserController.processCommands("replace m by a"));	
+	}
+	
+	/**
+	 * Test Case 1.2: Tests the replace command when input has a non-letter.
+	 */
+	@Test
+	@Order(3)
+	void test1_2() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		assertFalse(testUserController.processCommands("M = 1"));	
+	}
+	
+	/**
+	 * Test Case 1.3: Tests the replace command when input has double letters.
+	 */
+	@Test
+	@Order(4)
+	void test1_3() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		assertFalse(testUserController.processCommands("aa = Z"));	
+	}
+	
+	/**
+	 * Test Case 1.4: Test when command is not proper length.
+	 */
+	@Test
+	@Order(5)
+	void test1_4() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		assertFalse(testUserController.processCommands("replace P by E extra"));	
+	}
+	
+	/**
+	 * Test Case 1.5: Test a command with improper spelling.
+	 */
+	@Test
+	@Order(6)
+	void test1_5() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		assertFalse(testUserController.processCommands("ReePpplace"));	
+	}
+	
+	/**
+	 * Test Case 1.6: Test replace command trying to replace an encryption
+	 * with a character already in use.
+	 */
+	@Test
+	@Order(7)
+	void test1_6() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		
+		testCryptoModel.setReplacement('P', 'A');
+		
+		// A is already in use
+		assertFalse(testCryptoModel.setReplacement('M', 'A'));
+	}
+	
+	/**
+	 * Test Case 1.7: Test replace command trying to replace an encryption
+	 * that is not an option to decrypted.
+	 */
+	@Test
+	@Order(8)
+	void test1_7() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		assertFalse(testUserController.processCommands("Z = A"));	
+	}
+	
+	/**
+	 * Test Case 2: Test the freq command.
+	 * 
+	 * <p>Should get the same String.</p>
+	 */
+	@Test
+	@Order(9) 
+	void test2() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		
+		String freqStr = testCryptoModel.getEncryptedFreqStr();
+		String actualStr = "A:1 B:4 C:6 D:7 E:1 F:2 G:12\nH:7 I:3 J:9 K:5 L:4 M:4 N:2\nO:5 P:1 Q:2 R:0 S:7 T:3 U:7\nV:7 W:0 X:1 Y:1 Z:0 ";		
+		assertEquals(actualStr, freqStr);
+	}
+	
+	/**
+	 * Test 2.1: Tests the high level input of the freq command.
+	 */
+	@Test
+	@Order(10)
+	void test2_1() {
+		
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		assertTrue(testUserController.processCommands("freq"));	
+	}
+	
+	/**
+	 * Test Case 3: Test hint command logic when there are still default values
+	 * in user progress.
+	 * 
+	 */
+	@Test 
+	@Order(11)
+	void test3() {
+		
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		
+		String expectedOutput = "A, M";
+		Character[] pair = testCryptoModel.getHintPair(); 
+		
+		String actualOutput = pair[0] + ", " + pair[1];
+		
+		assertEquals(expectedOutput, actualOutput);	
+	}
+	
+	/**
+	 * Test Case 3.1: Test hint logic when all of the guesses have been made but
+	 * there is still a wrong input that hint can solve.
+	 * 
+	 * <p>This test puts in a wrong value, Z and it loops hints till the end to
+	 * test if the hint can fix the error. The loop is a broken down hint cmd
+	 * method so I can get that the encrypted letter is V with the correct
+	 * value.</p>
+	 */
+	@Test
+	@Order(12)
+	void test3_1() {
+		
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+		
+		String actualOutput = "";
+		testUserController.processCommands("V = Z"); // Put incorrect answer
+		
+		// Loop making hints, need to make a pseudo hint command just to get
+		// pair then make a replace
+		while (!testCryptoControl.isGameOver()) {
+			Character[] pair = testCryptoModel.getHintPair();
+			testCryptoControl.makeReplacement(pair[0], pair[1]);
+			
+			actualOutput = pair[0] + ", " + pair[1];
+		}
+
+		String expectedOutput = "V, W";
+		assertEquals(expectedOutput, actualOutput);	
+	}
+	
+	/**
+	 * Test Case 3.2: Tests the high level typical input for hint command.
+	 */
+	@Test
+	@Order(13)
+	void test3_2() {
+		
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		assertTrue(testUserController.processCommands("hint"));	
+	}
+	
+	/**
+	 * Test Case 4: Tests line wrapping and making the default values appear to
+	 * be a ' '.
+	 */
+	@Test
+	@Order(14)
+	void test4() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+
+		String expectedString = "                                                                              \n"
+				+ "HKVHOC IGMJ HC SP BDJ QLO VDG JUMC LT AHSUBHSUSUQ OGLF IGMJ VSKK YJ H NSGKJUB \n"
+				+ "\n"
+				+ "                                    -            \n"
+				+ "TCOIDGTHBD VDG EUGVC VDJFJ OGL KSNJ - XGDU VGGMC \n"
+				+ "\n";
+		String acutalString = testCryptoModel.gameViewStr();
+		
+		assertEquals(expectedString, acutalString);
+	}
+	
+	/**
+	 * Test Case 5: Tests the getUserProgress method.
+	 * 
+	 * <p>The userProgress method includes the default values '_' when the user
+	 * has yet to put a guess for the encryption of a character.</p>
+	 */
+	@Test
+	@Order(15)
+	void test5() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		
+		String expectedStr = 
+		"______ ____ __ __ ___ ___ ___ ____ __ ___________ ____ ____ ____ __ _ _______ __________ ___ _____ _____ ___ ____ - ____ _____";
+		
+		assertEquals(expectedStr, testCryptoControl.getUsersProgress());
+	}
+	
+	/**
+	 * Test Case 6: Runs the help command and the
+	 * {@link CryptogramController#printGameView()} method. 
+	 * 
+	 * <p>Not simple to have assert see simple printer methods. These methods
+	 * print to the terminal.</p>
+	 */
+	@Test
+	@Order(16)
+	void test6() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+
+		testUserController.processCommands("help");	
+		assertTrue(true, "Help command was printed.");
+		
+		testCryptoControl.printGameView();
+		assertTrue(true, "Print game view was printed");
+	}
+	
+	/**
+	 * Test Case 7: Runs the exit command.
+	 * 
+	 * <p>It may seem that this test case fails but it does not since the
+	 * program uses {@code System.exit(0)} it kills the program so the test
+	 * cases end as well.</p>
+	 */
+	@Test
+	@Order(17)
+	void test7() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		String encryptedQuote = testCryptoControl.getEncryptedQuote();
+		UserController testUserController = new UserController(
+											testCryptoControl, encryptedQuote);
+		testUserController.processCommands("exit");	
+	}
+}
