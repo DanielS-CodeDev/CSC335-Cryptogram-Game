@@ -11,7 +11,6 @@
  *  @author Daniel Shapiro
  *  @version 2.0
  */
-package testJunit;
 
 import model.CryptogramModel;
 import org.junit.jupiter.api.Test;

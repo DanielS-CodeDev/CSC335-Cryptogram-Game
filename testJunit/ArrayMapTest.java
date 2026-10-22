@@ -11,7 +11,6 @@
  * @version 1.0
  */
 
-package testJunit;
 import model.ArrayMap;
 import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.*;
