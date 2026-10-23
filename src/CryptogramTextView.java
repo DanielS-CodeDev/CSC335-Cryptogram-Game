@@ -126,7 +126,7 @@ public class CryptogramTextView {
 					return this.processHintCmd();
 					
 				case EXIT:
-					this.cryptoControl.exitCommand();
+					this.exitCommand();
 					return true;
 					
 				case HELP:
@@ -199,6 +199,54 @@ public class CryptogramTextView {
 				      - Ends the game early
 				""";
 		System.out.println(helpStr);
+	}
+	
+	/**
+	 * Executes the Exit Command.
+	 * 
+	 * <p>Calls System.exit() to kill the program early. The exit status is 0,
+	 * this excludes potential problems with user input.</p>
+	 */
+	public void exitCommand() {
+		System.out.println("Game Ended Early.");
+		System.exit(0); // Status 0, no error excluding input
+	}
+	
+	/**
+	 * Creates the letter frequency of the encrypted quote String.
+	 * 
+	 * <p>Loops through the keySet of the frequency ArrayMap and makes the key
+	 * value pairs follow this format: Letter:number. There are 7 pairs on each
+	 * line. There is a pairCount that increments by one to count the pairs on
+	 * each line.</p>
+	 * 
+	 * @return A String that pairs the key value pairs from the freqHmap field
+	 * in the format Letter:number. There are 7 pairs on each line.
+	 */
+	public String getEncryptedFreqStr() {
+		String freqStr = "";
+		int pairCount = 0;
+	
+		// Loop over the keySet of the freqHMap
+		for (Character letter : this.freqArrMap.keySet()) {
+			
+			Integer currVal = this.freqArrMap.get(letter); // Get the value
+			freqStr += letter + ":" + currVal; // Add key, value pair to str
+			
+			// If pairCount < 6 add a space
+			if (pairCount < 6) {
+				
+				freqStr += " ";
+				pairCount += 1;
+			}
+			
+			// else set new line (on 7th pair)
+			else {
+				freqStr += "\n";
+				pairCount = 0;
+			}
+		}
+		return freqStr;
 	}
 	
 	

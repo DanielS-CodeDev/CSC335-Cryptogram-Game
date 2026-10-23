@@ -348,7 +348,7 @@ public class CryptogramModel {
 	 * letters in the alphabet and the value is a Integer of the number of times
 	 * the letter is seen in the encrypted String.
 	 */
-	private ArrayMap<Character, Integer> getEncrypFreq() {
+	public ArrayMap<Character, Integer> getEncrypFreq() {
 		
 		ArrayMap<Character, Integer> freqArrMap = new ArrayMap<>();
 		String alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";

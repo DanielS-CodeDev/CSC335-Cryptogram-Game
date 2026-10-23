@@ -10,7 +10,6 @@
 
 import model.CryptogramModel;
 import controller.CryptogramController;
-import java.util.Scanner;
 
 public class Cryptogram {
 	
@@ -27,7 +26,7 @@ public class Cryptogram {
 	public static void main(String[] args) {
 
 		// Create both Crypto Objects to set up the game
-		CryptogramModel cryptoModelObj = new CryptogramModel(3352);
+		CryptogramModel cryptoModelObj = new CryptogramModel(0);
 		
 		CryptogramController cryptoControlObj = new CryptogramController(
 																cryptoModelObj);
@@ -53,40 +52,5 @@ public class Cryptogram {
 		// Call the game loop method to start game Loop
 		//gameLoop(cryptoControlObj);
 		//System.out.println("\nYou got it!"); // Game finished message
-	}
-	
-	/**
-	 * Game loop.
-	 * 
-	 * <p>Loops until user correctly decrypts the encrypted String. Uses the
-	 * {@link controller.CryptogramTextView#userInput(Scanner inputScanner)} method
-	 * to process input. User is  prompted to enter specific commands to solve
-	 * the encrypted Quote.</p>
-	 * 
-	 * @param crypControl A {@link controller.CryptogramController} class
-	 * instance used to get specific methods from the class.
-	 */
-	public static void gameLoopRemove(CryptogramController crypControl) {
-		
-		// Get and then Print out the encrypted quote to start
-		CryptogramTextView userControlObj = new CryptogramTextView(crypControl);
-		
-		// Print the initial status at the start of the game
-		crypControl.printGameView();
-		
-		// Create Scanner object
-		Scanner inputScanner = new Scanner(System.in);
-		
-		// Loop until the game is over
-		while (!crypControl.isGameOver()) {
-			
-			// Process User Input
-			userControlObj.userInput(inputScanner);
-			
-			// Print game progress
-			crypControl.printGameView();
-			
-		}
-		inputScanner.close(); // Close the inputScanner
 	}
 }

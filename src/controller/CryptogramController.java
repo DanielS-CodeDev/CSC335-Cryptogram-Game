@@ -7,6 +7,8 @@
  */
 
 package controller;
+import java.util.Map;
+
 import model.CryptogramModel;
 
 public class CryptogramController {
@@ -181,15 +183,19 @@ public class CryptogramController {
 	}
 	
 	/**
-	 * Executes the frequency command which prints out the letter and the number
-	 * (frequency) of letters in the encrypted quote.
+	 * Retrieves a Map of all the letters in the alphabet as keys and the
+	 * value is the frequency of the letter in the encrypted String.
 	 * 
-	 * <p>Calls the {@link model.CryptogramModel#getEncryptedFreqStr()} method
-	 * to retrieve the String that is then printed. There are 7 pairs on
-	 * each line</p>
+	 * <p>Calls the {@link model.CryptogramModel#getEncrypFreq()} method
+	 * to retrieve the ArrayMap that contains all the alphabetical letters as
+	 * keys and the value is the number of times the encrypted letter
+	 * appears.</p>
+	 * 
+	 * @return An ArrayMap of all the letters in the alphabet as keys and the
+	 * value is the frequency of the letter in the encrypted String.
 	 */
-	public void freqCommand() {
-		System.out.println(this.cryptoModelObj.getEncryptedFreqStr());
+	public Map<Character, Integer> retrieveEncrypFreq() {
+		return this.cryptoModelObj.getEncrypFreq();
 	}
 	
 	/**
@@ -215,46 +221,7 @@ public class CryptogramController {
 		}
 		return pair[1]; // means that pair[1] the replacementChar is used wrong
 	}
-	
-	/**
-	 * Executes the Exit Command.
-	 * 
-	 * <p>Calls System.exit() to kill the program early. The exit status is 0,
-	 * this excludes potential problems with user input.</p>
-	 */
-	public void exitCommand() {
-		System.out.println("Game Ended Early.");
-		System.exit(0); // Status 0, no error excluding input
-	}
-	
-	/**
-	 * Executes the Help Command.
-	 * 
-	 * <p>Creates a String that states all of the commands and what they do
-	 * and then it is printed out to the terminal</p>
-	 */
-	public void helpCommand1() {
-		
-		String helpStr = """
-				List of commands:
-				  - REPLACE:
-				      - replace X by Y, replace letter X by letter Y
-				      - X = Y, alternate way of doing the same command
-				  - FREQ:
-				      - freq
-				      - Displays the letter frequencies in the encrypted
-				        quote
-				  - HINT:
-				      - hint
-				      - Display's one correct mapping that has not yet
-				        been guessed
-				  - EXIT:
-				      - exit
-				      - Ends the game early
-				""";
-		System.out.println(helpStr);
-	}
-	
+
 	
 	// -- Wrapping text Print -- 
 	
