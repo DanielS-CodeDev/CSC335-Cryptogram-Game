@@ -1,15 +1,14 @@
 /**
- * Program file processes user input from the terminal. This file handles
- * input validation for the commands. 
+ * Program file for displaying the game and using user interaction through
+ * the terminal. File uses {@link CryptogramController} to help valid and run
+ * commands and logic for the Cryptogram game. 
  * 
  *  @author Daniel Shapiro
- *  @version 2.0
+ *  @version 3.0
  */
 
 import java.util.Scanner;
-
 import controller.CryptogramController;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;

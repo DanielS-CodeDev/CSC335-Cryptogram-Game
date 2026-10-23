@@ -1,10 +1,11 @@
 /**
- * Defines the logic of the Cryptogram game and the command logic. Creation of
- * the encrypted quote, storage of user progress in a ArrayMap and a encryption
- * key ArrayMap.
+ * Program contains the game state of the Cryptogram game. Creation of the
+ * encrypted quote, storage of user progress in a Map and a encryption
+ * solution Map. Program also packages up data for certain commands for the
+ * {@link CrytogramController} class. 
  * 
  * @author Daniel Shapiro
- * @version 3.0
+ * @version 4.0
  */
 
 package model;

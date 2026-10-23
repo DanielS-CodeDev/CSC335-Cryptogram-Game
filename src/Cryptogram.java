@@ -1,17 +1,18 @@
 /**
- * Main project file for the Cryptogram solver game. The game picks a quote from
- * a text file and then encrypts it and the user has to figure out how to
- * decrypted the quote through a set of commands. File handles game loop and
- * user input. 
+ * Main project file for the Cryptogram solver game. Reads command line
+ * arguments to determine how the game will be displayed. If the argument is
+ * "-text" then the game will be presented in the terminal in text form. If
+ * the command was "-window" then the game will be presented with GUI. If not
+ * command is presented then by default the GUI will be displayed. The game
+ * picks a quote from 'quotes.txt' and encrypted it. The user must guess the
+ * decryption utilizing different commands.
  * 
  *  @author Daniel Shapiro
- *  @version 2.0
+ *  @version 3.0
  */
 
 import model.CryptogramModel;
-
 import java.io.FileNotFoundException;
-
 import controller.CryptogramController;
 
 public class Cryptogram {
@@ -59,10 +60,5 @@ public class Cryptogram {
 		// Default to "-window" in no command entered
 		
 		
-		// Will remove what's below and add in a reader form the command line
-		
-		// Call the game loop method to start game Loop
-		//gameLoop(cryptoControlObj);
-		//System.out.println("\nYou got it!"); // Game finished message
 	}
 }

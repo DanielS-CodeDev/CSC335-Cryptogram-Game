@@ -1,9 +1,10 @@
 /**
- *  Program file defines the game controlling logic of the cryptogram solver 
- *  game as well as the activation methods for the user commands. 
+ *  Program file defines the game controlling logic and input validation for the
+ *  cryptogram solver game. This program is for the View classes to interact
+ *  with model as well. 
  * 
  *  @author Daniel Shapiro
- *  @version 3.0
+ *  @version 4.0
  */
 
 package controller;
