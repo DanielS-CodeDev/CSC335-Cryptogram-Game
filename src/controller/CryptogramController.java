@@ -233,6 +233,6 @@ public class CryptogramController {
 	 * 
 	 */
 	public void printGameView() {
-		System.out.println("\n\n" + this.cryptoModelObj.gameViewStr());
+		System.out.println("\n\n" + this.cryptoModelObj.gameViewStr());       // Will need to remove this to textview
 	}
 }

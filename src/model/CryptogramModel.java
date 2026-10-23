@@ -46,8 +46,13 @@ public class CryptogramModel {
 	 * @param randomSeed A integer that is the seed for the random object. It
 	 * helps to make testing consistent and if the seed is 0 then the seed is
 	 * not set.
+	 * @param filename A String of the filename that contains the text that will
+	 * be encrypted.
+	 * 
+	 * @throws A FileNotFoundException when the text file is not found.
 	 */
-	public CryptogramModel(int randomSeed) { 
+	public CryptogramModel(int randomSeed, String filename) 
+												throws FileNotFoundException { 
 		
 		// Set up random and get the quoteList
 		Random rand = new Random();
@@ -57,7 +62,7 @@ public class CryptogramModel {
 			rand.setSeed(randomSeed);
 		}
 		
-		ArrayList<String> quoteList = getListOfQuotes();
+		ArrayList<String> quoteList = getListOfQuotes(filename);
 		
 		// Chooses a single quote from 0 the length of the list
 		String pickedQuote = quoteList.get(rand.nextInt(quoteList.size()));
@@ -75,39 +80,38 @@ public class CryptogramModel {
 	 * <p>Loops through the file line by line and adds the quote to the
 	 * {@code ArrayList<String>} when the line is not blank.</p>
 	 * 
+	 * @param filename A String of the filename that contains the text that will
+	 * read in.
+	 * 
 	 * @return A {@code ArrayList<String>} that holds all of the quote from the
 	 * text file, line by line.
 	 * 
-	 * @throws A FileNotFoundException when the text file 'quotes.txt' is not
-	 * found.
+	 * @throws A FileNotFoundException when the text file is not found.
 	 */
-	private ArrayList<String> getListOfQuotes() {
+	private ArrayList<String> getListOfQuotes(String filename) 
+												throws FileNotFoundException {
 		
 		// List to hold all quotes from the text file
 		ArrayList<String> allQuotesList = new ArrayList<String>();
 		
 		// Read the quotes from the text file
-		try {
-			File fileObj = new File("quotes.txt");
-			Scanner fileScanner = new Scanner(fileObj);
-			
-			// Put the quotes into an ArrayList
-			while (fileScanner.hasNextLine()) {
-				
-				// Get the line from file and strip the whitespace
-				String line = fileScanner.nextLine().strip();
-				
-				// If the line is not blank
-				if (!line.equals("")) {
-					allQuotesList.add(line);
-				}
-			}		
-			fileScanner.close();
-		} 
 		
-		catch (FileNotFoundException e) {
-			System.out.println("ERROR. 'quotes.txt' file was not found.");
-		}
+		File fileObj = new File(filename);
+		Scanner fileScanner = new Scanner(fileObj);
+		
+		// Put the quotes into an ArrayList
+		while (fileScanner.hasNextLine()) {
+			
+			// Get the line from file and strip the whitespace
+			String line = fileScanner.nextLine().strip();
+			
+			// If the line is not blank
+			if (!line.equals("")) {
+				allQuotesList.add(line);
+			}
+		}		
+		fileScanner.close();
+		
 		return allQuotesList;
 	}
 	

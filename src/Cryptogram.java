@@ -9,6 +9,9 @@
  */
 
 import model.CryptogramModel;
+
+import java.io.FileNotFoundException;
+
 import controller.CryptogramController;
 
 public class Cryptogram {
@@ -24,9 +27,18 @@ public class Cryptogram {
 	 * arguments.
 	 */
 	public static void main(String[] args) {
-
-		// Create both Crypto Objects to set up the game
-		CryptogramModel cryptoModelObj = new CryptogramModel(0);
+		
+		CryptogramModel cryptoModelObj = null; // predefine model obj
+		
+		try {
+			// Create both Crypto Objects to set up the game
+			cryptoModelObj = new CryptogramModel(0, "quotes.txt");
+		}
+		
+		catch (FileNotFoundException e) {
+			System.out.println("File: 'quotes.txt' is not found.");
+			System.exit(0);
+		}
 		
 		CryptogramController cryptoControlObj = new CryptogramController(
 																cryptoModelObj);

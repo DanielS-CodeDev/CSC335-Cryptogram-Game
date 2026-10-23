@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import controller.CryptogramController;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -39,7 +40,12 @@ class CryptogramTests {
 	@Order(1)
 	void test1() {
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -56,7 +62,12 @@ class CryptogramTests {
 	@Order(2)
 	void test1_1() {
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -72,7 +83,12 @@ class CryptogramTests {
 	@Order(3)
 	void test1_2() {
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -88,7 +104,12 @@ class CryptogramTests {
 	@Order(4)
 	void test1_3() {
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -104,7 +125,12 @@ class CryptogramTests {
 	@Order(5)
 	void test1_4() {
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -120,7 +146,12 @@ class CryptogramTests {
 	@Order(6)
 	void test1_5() {
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -137,8 +168,13 @@ class CryptogramTests {
 	@Order(7)
 	void test1_6() {
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
-		
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+
 		testCryptoModel.setReplacement('P', 'A');
 		
 		// A is already in use
@@ -152,8 +188,12 @@ class CryptogramTests {
 	@Test
 	@Order(8)
 	void test1_7() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -169,8 +209,12 @@ class CryptogramTests {
 	@Test
 	@Order(9)
 	void test1_8() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -192,7 +236,12 @@ class CryptogramTests {
 	@Order(10) 
 	void test2() {
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		
@@ -219,7 +268,12 @@ class CryptogramTests {
 	void test2_1() {
 		
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -238,7 +292,12 @@ class CryptogramTests {
 	void test3() {
 		
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		
 		String expectedOutput = "A, M";
 		Character[] pair = testCryptoModel.getHintPair(); 
@@ -261,8 +320,12 @@ class CryptogramTests {
 	@Order(13)
 	void test3_1() {
 		
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -292,7 +355,12 @@ class CryptogramTests {
 	void test3_2() {
 		
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -310,7 +378,12 @@ class CryptogramTests {
 	void test3_3() {
 		
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -331,8 +404,12 @@ class CryptogramTests {
 	@Order(16)
 	void test3_4() {
 		
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -360,7 +437,12 @@ class CryptogramTests {
 	@Order(17)
 	void test4() {
 		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 
 		String expectedString = "                                                                              \n"
 				+ "HKVHOC IGMJ HC SP BDJ QLO VDG JUMC LT AHSUBHSUSUQ OGLF IGMJ VSKK YJ H NSGKJUB \n"
@@ -382,8 +464,12 @@ class CryptogramTests {
 	@Test
 	@Order(18)
 	void test5() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		
@@ -403,8 +489,12 @@ class CryptogramTests {
 	@Test
 	@Order(19)
 	void test6() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
@@ -424,8 +514,12 @@ class CryptogramTests {
 	@Test
 	@Order(20)
 	void test7() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 	
@@ -441,8 +535,12 @@ class CryptogramTests {
 	@Test
 	@Order(21)
 	void test7_1() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 	
@@ -457,8 +555,12 @@ class CryptogramTests {
 	@Test
 	@Order(22)
 	void test8() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 	
@@ -474,8 +576,12 @@ class CryptogramTests {
 	@Test
 	@Order(23)
 	void test8_1() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 	
@@ -492,8 +598,12 @@ class CryptogramTests {
 	@Test
 	@Order(24)
 	void test9() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 	
@@ -509,8 +619,12 @@ class CryptogramTests {
 	@Test
 	@Order(25)
 	void test9_1() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 	
@@ -527,8 +641,12 @@ class CryptogramTests {
 	@Test
 	@Order(26)
 	void test10() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 		CryptogramTextView testTextViewControl = new 
