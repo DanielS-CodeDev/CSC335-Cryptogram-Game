@@ -30,13 +30,16 @@ public class Cryptogram {
 		// Create both Crypto Objects to set up the game
 		CryptogramModel cryptoModelObj = new CryptogramModel(0);
 		
-		
-		// Read in cmd line argument "-text"
-		
 		CryptogramController cryptoControlObj = new CryptogramController(
 																cryptoModelObj);
-		
-		// Need to create the text view object here
+		// Read in cmd line argument "-text"
+		if (args[0].equals("-text")) {
+			
+			// Need to create the text view object here
+			CryptogramTextView cryptoTextViewObj = 
+									new CryptogramTextView(cryptoControlObj);
+			cryptoTextViewObj.gameLoop();
+		}
 		
 		
 		// Read in cmd line argument "-window"

@@ -144,6 +144,14 @@ public class CryptogramTextView {
 		}
 	}
 	
+	private boolean processHintCmd() {
+		
+		// true that hint occurred, false hint did not occur
+		boolean gotHint = this.cryptoControl.hintCommand();
+		
+		return false;
+	}
+	
 	/**
 	 * Used to change the alternate replace method way 'X = Y' into the
 	 * 'replace X by Y' format.

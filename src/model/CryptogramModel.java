@@ -289,7 +289,7 @@ public class CryptogramModel {
 		
 		// If the value is already in use you can not use it
 		if (this.decryptionArrMap.containsValue(charValue)) {
-			System.out.println("'" + charValue + "' is already in use.");
+			System.out.println("'" + charValue + "' is already in use.");    /// updated
 			return false;
 		}
 		
