@@ -12,6 +12,7 @@ import controller.CryptogramController;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Map;
 
 public class CryptogramTextView {
 	
@@ -75,7 +76,7 @@ public class CryptogramTextView {
 	 * 
 	 * @param inputScanner A Scanner object to read input from the terminal.
 	 */
-	public void userInput(Scanner inputScanner) {
+	private void userInput(Scanner inputScanner) {
 		
 		// Prompt user and get input
 		System.out.println("Enter a command (type help to see commands): ");
@@ -119,7 +120,7 @@ public class CryptogramTextView {
 					return processRepCmd(userCmdList);
 					
 				case FREQ:
-					this.cryptoControl.freqCommand();
+					this.processFreqCommand();
 					return true;
 					
 				case HINT:
@@ -179,7 +180,7 @@ public class CryptogramTextView {
 	 * <p>Creates a String that states all of the commands and what they do
 	 * and then it is printed out to the terminal</p>
 	 */
-	public void helpCommand() {
+	private void helpCommand() {
 		
 		String helpStr = """
 				List of commands:
@@ -207,9 +208,29 @@ public class CryptogramTextView {
 	 * <p>Calls System.exit() to kill the program early. The exit status is 0,
 	 * this excludes potential problems with user input.</p>
 	 */
-	public void exitCommand() {
+	private void exitCommand() {
 		System.out.println("Game Ended Early.");
 		System.exit(0); // Status 0, no error excluding input
+	}
+	
+	/**
+	 * Prints out the frequency of letters from the encrypted quote String.
+	 * 
+	 * <p>Calls the 
+	 * {@link controller.CryptogramController#retrieveEncrypFreq()} method to
+	 * retrieve the Mapping of Characters to Integers. Next the method calls
+	 * the {@link #getEncryptedFreqStr()} to format the String with 7 pairs
+	 * on each line which then this method can print it.</p>
+	 */
+	private void processFreqCommand() {
+		// Get the Freq map
+		Map<Character, Integer> freqMap = 
+						this.cryptoControl.retrieveEncrypFreq();
+		
+		// Get the encrypted frequency String
+		String freqStr =  this.getEncryptedFreqStr(freqMap);
+		
+		System.out.println(freqStr);// Print out the String
 	}
 	
 	/**
@@ -220,17 +241,20 @@ public class CryptogramTextView {
 	 * line. There is a pairCount that increments by one to count the pairs on
 	 * each line.</p>
 	 * 
-	 * @return A String that pairs the key value pairs from the freqHmap field
-	 * in the format Letter:number. There are 7 pairs on each line.
+	 * @param freqMap is a Map with Character keys of each letter of the
+	 * alphabet and the Integer value, the number of times the letter occurs
+	 * in the encrypted String.
+	 * @return A String that pairs the key value pairs from the freqMap in the
+	 * format Letter:number. There are 7 pairs on each line.
 	 */
-	public String getEncryptedFreqStr() {
+	private String getEncryptedFreqStr(Map<Character, Integer> freqMap) {
 		String freqStr = "";
 		int pairCount = 0;
 	
 		// Loop over the keySet of the freqHMap
-		for (Character letter : this.freqArrMap.keySet()) {
+		for (Character letter : freqMap.keySet()) {
 			
-			Integer currVal = this.freqArrMap.get(letter); // Get the value
+			Integer currVal = freqMap.get(letter); // Get the value
 			freqStr += letter + ":" + currVal; // Add key, value pair to str
 			
 			// If pairCount < 6 add a space
@@ -248,7 +272,6 @@ public class CryptogramTextView {
 		}
 		return freqStr;
 	}
-	
 	
 	/**
 	 * Used to change the alternate replace method way 'X = Y' into the

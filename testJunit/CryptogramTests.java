@@ -17,6 +17,9 @@ import org.junit.jupiter.api.Test;
 import controller.CryptogramController;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -180,19 +183,32 @@ class CryptogramTests {
 	
 	
 	/**
-	 * Test Case 2: Test the freq command.
+	 * Test Case 2: Tests if the retrieveEncrypFrep will get the correct 
+	 * Mapping.
 	 * 
-	 * <p>Should get the same String.</p>
+	 * <p>Should get the same Mapping.</p>
 	 */
 	@Test
 	@Order(10) 
 	void test2() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
 		
-		String freqStr = testCryptoModel.getEncryptedFreqStr();
-		String actualStr = "A:1 B:4 C:6 D:7 E:1 F:2 G:12\nH:7 I:3 J:9 K:5 L:4 M:4 N:2\nO:5 P:1 Q:2 R:0 S:7 T:3 U:7\nV:7 W:0 X:1 Y:1 Z:0 ";		
-		assertEquals(actualStr, freqStr);
+		Map<Character, Integer> freqMap= testCryptoControl.retrieveEncrypFreq();
+		HashMap<Character, Integer> actualMap = new HashMap<>();
+		actualMap.put('A', 1); actualMap.put('B', 4); actualMap.put('C', 6);
+		actualMap.put('D', 7); actualMap.put('E', 1); actualMap.put('F', 2);
+		actualMap.put('G', 12); actualMap.put('H', 7); actualMap.put('I', 3);
+		actualMap.put('J', 9); actualMap.put('K', 5); actualMap.put('L', 4);
+		actualMap.put('M', 4); actualMap.put('N', 2); actualMap.put('O', 5);
+		actualMap.put('P', 1); actualMap.put('Q', 2); actualMap.put('R', 0);
+		actualMap.put('S', 7); actualMap.put('T', 3); actualMap.put('U', 7);
+		actualMap.put('V', 7); actualMap.put('W', 0); actualMap.put('X', 1);
+		actualMap.put('Y', 1); actualMap.put('Z', 0);
+  		
+		assertEquals(actualMap, freqMap);
 	}
 	
 	/**

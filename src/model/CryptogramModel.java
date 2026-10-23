@@ -36,13 +36,6 @@ public class CryptogramModel {
 	 * The game's quote that is not encrypted. That is all upper case.
 	 */
 	private String quote;
-	
-	/**
-	 * ArrayMap; Key: Unique letter in the alphabet, Value: How many times that
-	 * letter shows up in the encrypted quote.
-	 */
-	private ArrayMap<Character, Integer> freqArrMap;
-	
     
 	/**
 	 * Constructor of the CryptogramModel class.
@@ -74,7 +67,6 @@ public class CryptogramModel {
 		// create the encryp. String
 		this.encryptedStr = createGameStr(this.encryptedArrMap, this.quote);
 		this.decryptionArrMap = createDecryHMap(); //create default decryp. HMap
-		this.freqArrMap = getEncrypFreq();
 	}
 	/**
 	 * Creates a {@code ArrayList<String>} to hold all the quotes from the text
@@ -375,43 +367,6 @@ public class CryptogramModel {
 			}
 		}	
 		return freqArrMap;
-	}
-	
-	/**
-	 * Creates the letter frequency of the encrypted quote String.
-	 * 
-	 * <p>Loops through the keySet of the frequency ArrayMap and makes the key
-	 * value pairs follow this format: Letter:number. There are 7 pairs on each
-	 * line. There is a pairCount that increments by one to count the pairs on
-	 * each line.</p>
-	 * 
-	 * @return A String that pairs the key value pairs from the freqHmap field
-	 * in the format Letter:number. There are 7 pairs on each line.
-	 */
-	public String getEncryptedFreqStr() {
-		String freqStr = "";
-		int pairCount = 0;
-	
-		// Loop over the keySet of the freqHMap
-		for (Character letter : this.freqArrMap.keySet()) {
-			
-			Integer currVal = this.freqArrMap.get(letter); // Get the value
-			freqStr += letter + ":" + currVal; // Add key, value pair to str
-			
-			// If pairCount < 6 add a space
-			if (pairCount < 6) {
-				
-				freqStr += " ";
-				pairCount += 1;
-			}
-			
-			// else set new line (on 7th pair)
-			else {
-				freqStr += "\n";
-				pairCount = 0;
-			}
-		}
-		return freqStr;
 	}
 	
 	/**
