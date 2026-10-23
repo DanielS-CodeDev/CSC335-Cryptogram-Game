@@ -289,7 +289,6 @@ public class CryptogramModel {
 		
 		// If the value is already in use you can not use it
 		if (this.decryptionArrMap.containsValue(charValue)) {
-			System.out.println("'" + charValue + "' is already in use.");    /// updated
 			return false;
 		}
 		
@@ -445,11 +444,11 @@ public class CryptogramModel {
 	 * Retrieves a pair of characters for the hint command when the user has not
 	 * used every option yet, helper method.
 	 * 
-	 * <p>First Loops through the decryption ArrayMap to see where the first '_'
-	 * occurs then the key is stored. Using the key and the encryptedStr the
-	 * index is found where the user has not guessed yet. Using that index the
-	 * method finds the correct answer to the decryption. Then the pair is
-	 * stored in the [encrypted, true] character format. Method is only called
+	 * <p>Loops through the decryption ArrayMap to find where a '_' occurs and
+	 * then checks to make sure that the true value that should take that space
+	 * is not in use. If it is the method finds another '_'. If the true value
+	 * for the space is not in use then the method breaks out of the method and
+	 * returns a pair [encrypted, true] character format. Method is only called
 	 * when it is known that a value contains a '_'.</p>
 	 * 
 	 * @return A {@code Character[]} that holds the pair:
@@ -457,7 +456,7 @@ public class CryptogramModel {
 	 */
 	private Character[] getPairNonCompleteUserGuess() {
 		
-		Character encrpValNeedChange = null;
+		Character encValNeedChange = null;
 		Character trueVal = null;
 		
 		// Loop through the decryption ArrayMap keySet
@@ -465,20 +464,27 @@ public class CryptogramModel {
 			
 			// If the key's value is '_' then save the key
 			if (this.decryptionArrMap.get(key).equals('_')) {
-				encrpValNeedChange = key;
-				break;
+				
+				encValNeedChange = key; // key is encryp val we need to change
+				
+				// Find index that the encryptedVal shows up using encryptedStr
+				int encryValIndex = this.encryptedStr.indexOf(encValNeedChange);
+				
+				// Using the index from encryp quote get the true value
+				trueVal = this.quote.charAt(encryValIndex);
+				
+				// Check to see if the value is in use or not
+				if (this.decryptionArrMap.containsValue(trueVal)) {
+					continue; // If so move on and find another '_'
+				}
+				
+				break; // trueVal not in use so break out of loop
 			}
 		}
 		
-		// Find the index that the encryptedVal shows up using encryptedStr
-		int encryValIndex = this.encryptedStr.indexOf(encrpValNeedChange);
-		
-		// Using the index from encryp quote get the true value
-		trueVal = this.quote.charAt(encryValIndex);
-		
 		// Put pairs into Character array and return
 		Character[] pair = new Character[2];
-		pair[0] = encrpValNeedChange; pair[1] = trueVal;
+		pair[0] = encValNeedChange; pair[1] = trueVal;
 		
 		return pair;
 	}

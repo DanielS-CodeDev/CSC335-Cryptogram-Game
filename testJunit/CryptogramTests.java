@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import controller.CryptogramController;
 import controller.CryptogramTextView;
 import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -39,10 +40,10 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		assertTrue(testUserController.processCommands("M = A"));	
+		assertTrue(testTextViewControl.processCommands("M = A"));	
 	}
 	
 	/**
@@ -56,10 +57,10 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		assertTrue(testUserController.processCommands("replace m by a"));	
+		assertTrue(testTextViewControl.processCommands("replace m by a"));	
 	}
 	
 	/**
@@ -72,10 +73,10 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		assertFalse(testUserController.processCommands("M = 1"));	
+		assertFalse(testTextViewControl.processCommands("M = 1"));	
 	}
 	
 	/**
@@ -88,10 +89,10 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		assertFalse(testUserController.processCommands("aa = Z"));	
+		assertFalse(testTextViewControl.processCommands("aa = Z"));	
 	}
 	
 	/**
@@ -104,10 +105,10 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		assertFalse(testUserController.processCommands("replace P by E extra"));	
+		assertFalse(testTextViewControl.processCommands("replace P by E extra"));	
 	}
 	
 	/**
@@ -120,10 +121,10 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		assertFalse(testUserController.processCommands("ReePpplace"));	
+		assertFalse(testTextViewControl.processCommands("ReePpplace"));	
 	}
 	
 	/**
@@ -153,11 +154,31 @@ class CryptogramTests {
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		assertFalse(testUserController.processCommands("Z = A"));	
+		assertFalse(testTextViewControl.processCommands("Z = A"));	
 	}
+	
+	/**
+	 * Test Case 1.8: Test replace command trying to replace an encryption
+	 * that is not an option to decrypted.
+	 */
+	@Test
+	@Order(9)
+	void test1_8() {
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		CryptogramTextView testTextViewControl = new 
+										CryptogramTextView(testCryptoControl);
+		
+		testTextViewControl.processCommands("H = A");
+
+		assertFalse(testTextViewControl.processCommands("K = A"));	
+	}
+	
 	
 	/**
 	 * Test Case 2: Test the freq command.
@@ -165,7 +186,7 @@ class CryptogramTests {
 	 * <p>Should get the same String.</p>
 	 */
 	@Test
-	@Order(9) 
+	@Order(10) 
 	void test2() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
@@ -179,17 +200,17 @@ class CryptogramTests {
 	 * Test 2.1: Tests the high level input of the freq command.
 	 */
 	@Test
-	@Order(10)
+	@Order(11)
 	void test2_1() {
 		
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		assertTrue(testUserController.processCommands("freq"));	
+		assertTrue(testTextViewControl.processCommands("freq"));	
 	}
 	
 	/**
@@ -198,7 +219,7 @@ class CryptogramTests {
 	 * 
 	 */
 	@Test 
-	@Order(11)
+	@Order(12)
 	void test3() {
 		
 		// Create the class objects to test code
@@ -222,18 +243,18 @@ class CryptogramTests {
 	 * value.</p>
 	 */
 	@Test
-	@Order(12)
+	@Order(13)
 	void test3_1() {
 		
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 		
 		String actualOutput = "";
-		testUserController.processCommands("V = Z"); // Put incorrect answer
+		testTextViewControl.processCommands("V = Z"); // Put incorrect answer
 		
 		// Loop making hints, need to make a pseudo hint command just to get
 		// pair then make a replace
@@ -252,25 +273,76 @@ class CryptogramTests {
 	 * Test Case 3.2: Tests the high level typical input for hint command.
 	 */
 	@Test
-	@Order(13)
+	@Order(14)
 	void test3_2() {
 		
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		assertTrue(testUserController.processCommands("hint"));	
+		assertTrue(testTextViewControl.processCommands("hint"));	
 	}
+
+	/**
+	 * Test Case 3.3: Tests when the hint wants to use a letter that is already
+	 * in use so it skips and tries to find the next blank space.
+	 */
+	@Test
+	@Order(15)
+	void test3_3() {
+		
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		CryptogramTextView testTextViewControl = new 
+										CryptogramTextView(testCryptoControl);
+		
+		// Put in answer that is used incorrectly
+		testTextViewControl.processCommands("A = T");
+
+		assertTrue(testTextViewControl.processCommands("hint"));	
+	}
+	
+	/**
+	 * Test Case 3.4: Tests when the hint command does not replace a character
+	 * rather it returns a character to signify that a character was misused
+	 * already and replacement for hint can't occur.
+	 */
+	@Test
+	@Order(16)
+	void test3_4() {
+		
+		// Create the class objects to test code
+		CryptogramModel testCryptoModel = new CryptogramModel(3352);
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		CryptogramTextView testTextViewControl = new 
+										CryptogramTextView(testCryptoControl);
+		
+		// Put in answer that is used incorrectly
+		testTextViewControl.processCommands("H = B");
+		
+		// Loop 22 times getting hints 
+		for (int i = 0; i < 22; ++i) {
+			testTextViewControl.processCommands("hint");
+			
+		}
+		
+		// Get the last hint but it will return 'B' meaning that char is misused
+		assertEquals('B', testCryptoControl.hintCommand());	
+	}
+	
 	
 	/**
 	 * Test Case 4: Tests line wrapping and making the default values appear to
 	 * be a ' '.
 	 */
 	@Test
-	@Order(14)
+	@Order(17)
 	void test4() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
@@ -293,7 +365,7 @@ class CryptogramTests {
 	 * has yet to put a guess for the encryption of a character.</p>
 	 */
 	@Test
-	@Order(15)
+	@Order(18)
 	void test5() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
@@ -314,16 +386,16 @@ class CryptogramTests {
 	 * print to the terminal.</p>
 	 */
 	@Test
-	@Order(16)
+	@Order(19)
 	void test6() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 
-		testUserController.processCommands("help");	
+		testTextViewControl.processCommands("help");	
 		assertTrue(true, "Help command was printed.");
 		
 		testCryptoControl.printGameView();
@@ -335,7 +407,7 @@ class CryptogramTests {
 	 * valid inputs (alphabetical letters) that should return true. 
 	 */
 	@Test
-	@Order(17)
+	@Order(20)
 	void test7() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
@@ -352,7 +424,7 @@ class CryptogramTests {
 	 * return false. 
 	 */
 	@Test
-	@Order(18)
+	@Order(21)
 	void test7_1() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
@@ -368,7 +440,7 @@ class CryptogramTests {
 	 * with valid inputs (Strings of length 1) that should return true. 
 	 */
 	@Test
-	@Order(19)
+	@Order(22)
 	void test8() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
@@ -385,7 +457,7 @@ class CryptogramTests {
 	 * return false. 
 	 */
 	@Test
-	@Order(20)
+	@Order(23)
 	void test8_1() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
@@ -403,7 +475,7 @@ class CryptogramTests {
 	 * return true. 
 	 */
 	@Test
-	@Order(21)
+	@Order(24)
 	void test9() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
@@ -420,7 +492,7 @@ class CryptogramTests {
 	 * return false when it is not in the encrypted quote. 
 	 */
 	@Test
-	@Order(22)
+	@Order(25)
 	void test9_1() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
@@ -438,15 +510,15 @@ class CryptogramTests {
 	 * cases end as well.</p>
 	 */
 	@Test
-	@Order(23)
+	@Order(26)
 	void test10() {
 		// Create the class objects to test code
 		CryptogramModel testCryptoModel = new CryptogramModel(3352);
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
-		CryptogramTextView testUserController = new 
+		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
-		testUserController.processCommands("exit");	
+		testTextViewControl.processCommands("exit");	
 	}
 	
 	

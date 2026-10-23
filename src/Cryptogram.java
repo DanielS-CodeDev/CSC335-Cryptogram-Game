@@ -28,7 +28,7 @@ public class Cryptogram {
 	public static void main(String[] args) {
 
 		// Create both Crypto Objects to set up the game
-		CryptogramModel cryptoModelObj = new CryptogramModel(0);
+		CryptogramModel cryptoModelObj = new CryptogramModel(3352);
 		
 		CryptogramController cryptoControlObj = new CryptogramController(
 																cryptoModelObj);

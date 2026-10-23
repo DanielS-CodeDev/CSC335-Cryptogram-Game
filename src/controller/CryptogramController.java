@@ -200,14 +200,20 @@ public class CryptogramController {
 	 * {@link #makeReplacement(char letterToReplace, char replacementLetter)}
 	 * method.
 	 * 
-	 * @return A boolean, true that the hint made a replacement was successful,
-	 * false that it was not successful. 
+	 * @return A character, ' ' when the replacement was successful and a non
+	 * ' ' character when replacement was not successful. The non space
+	 * character is returned for when the character is misused as input.
 	 */
-	public boolean hintCommand() {
+	public char hintCommand() {
 		
 		// Get the pair: [encrypted, true] characters
 		Character[] pair = this.cryptoModelObj.getHintPair();
-		return this.makeReplacement(pair[0], pair[1]); // make the replacement
+		boolean isReplace = this.makeReplacement(pair[0], pair[1]);
+		
+		if (isReplace) {
+			return ' '; // means the the replacement was successful
+		}
+		return pair[1]; // means that pair[1] the replacementChar is used wrong
 	}
 	
 	/**

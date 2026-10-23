@@ -121,8 +121,7 @@ public class CryptogramTextView {
 					return true;
 					
 				case HINT:
-					this.cryptoControl.hintCommand();
-					return true;
+					return  processHintCmd();
 					
 				case EXIT:
 					this.cryptoControl.exitCommand();
@@ -146,10 +145,15 @@ public class CryptogramTextView {
 	
 	private boolean processHintCmd() {
 		
-		// true that hint occurred, false hint did not occur
-		boolean gotHint = this.cryptoControl.hintCommand();
+		// ' ' means replace was success, other char is that it is incorrect use
+		char inUseChar = this.cryptoControl.hintCommand();
 		
-		return false;
+		if (inUseChar != ' ') {
+			System.out.println("'" + inUseChar + "' is incorrectly used."); 
+			return false;
+		}
+		
+		return true;
 	}
 	
 	/**
@@ -217,10 +221,19 @@ public class CryptogramTextView {
 											+ "' is not an option to decrypt.");
 				return false;
 			}
+			
+			// Get the user's guess at the decryption
+			String guessLetter = userCmdList.get(3);
 
 			// Make the replacement
-			this.cryptoControl.replaceCommand(userCmdList.get(1), 
-													userCmdList.get(3));
+			boolean didReplace = this.cryptoControl.replaceCommand(
+											encrypLetter, guessLetter);
+			
+			if (!didReplace) {
+				System.out.println("'" + guessLetter + "' is already in use.");
+				return false;
+			}
+			
 			return true;
 		}
 		
