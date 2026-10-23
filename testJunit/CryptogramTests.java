@@ -15,7 +15,6 @@
 import model.CryptogramModel;
 import org.junit.jupiter.api.Test;
 import controller.CryptogramController;
-import controller.CryptogramTextView;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.TestMethodOrder;

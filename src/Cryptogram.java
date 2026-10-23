@@ -10,7 +10,6 @@
 
 import model.CryptogramModel;
 import controller.CryptogramController;
-import controller.CryptogramTextView;
 import java.util.Scanner;
 
 public class Cryptogram {

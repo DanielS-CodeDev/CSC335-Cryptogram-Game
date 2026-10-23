@@ -6,8 +6,10 @@
  *  @version 2.0
  */
 
-package controller;
 import java.util.Scanner;
+
+import controller.CryptogramController;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -121,14 +123,14 @@ public class CryptogramTextView {
 					return true;
 					
 				case HINT:
-					return  processHintCmd();
+					return this.processHintCmd();
 					
 				case EXIT:
 					this.cryptoControl.exitCommand();
 					return true;
 					
 				case HELP:
-					this.cryptoControl.helpCommand();
+					this.helpCommand();
 					return true;
 					
 				default:
@@ -143,6 +145,21 @@ public class CryptogramTextView {
 		}
 	}
 	
+	/**
+	 * Calls the hint commands 
+	 * {@link  controller.CryptogramController#getHintPair()} and displays a
+	 * message if the hint could not go through.
+	 * 
+	 * <p>{@link  controller.CryptogramController#getHintPair()} returns a char
+	 * and if the char is not a ' ' that means that the char was incorrectly
+	 * used somewhere else in the code. So a message needs to be printed. If ' '
+	 * was returned then the hint went through and updated a value or filled in
+	 * a space</p>
+	 * 
+	 * @return A boolean, true if the hint command replaced or filled in a
+	 * character. False when it wants to fill in a character with another that
+	 * is already in use improperly. 
+	 */
 	private boolean processHintCmd() {
 		
 		// ' ' means replace was success, other char is that it is incorrect use
@@ -155,6 +172,35 @@ public class CryptogramTextView {
 		
 		return true;
 	}
+	
+	/**
+	 * Executes the Help Command.
+	 * 
+	 * <p>Creates a String that states all of the commands and what they do
+	 * and then it is printed out to the terminal</p>
+	 */
+	public void helpCommand() {
+		
+		String helpStr = """
+				List of commands:
+				  - REPLACE:
+				      - replace X by Y, replace letter X by letter Y
+				      - X = Y, alternate way of doing the same command
+				  - FREQ:
+				      - freq
+				      - Displays the letter frequencies in the encrypted
+				        quote
+				  - HINT:
+				      - hint
+				      - Display's one correct mapping that has not yet
+				        been guessed
+				  - EXIT:
+				      - exit
+				      - Ends the game early
+				""";
+		System.out.println(helpStr);
+	}
+	
 	
 	/**
 	 * Used to change the alternate replace method way 'X = Y' into the

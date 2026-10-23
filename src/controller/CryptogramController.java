@@ -233,7 +233,7 @@ public class CryptogramController {
 	 * <p>Creates a String that states all of the commands and what they do
 	 * and then it is printed out to the terminal</p>
 	 */
-	public void helpCommand() {
+	public void helpCommand1() {
 		
 		String helpStr = """
 				List of commands:
