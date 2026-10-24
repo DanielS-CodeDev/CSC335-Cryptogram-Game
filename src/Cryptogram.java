@@ -14,6 +14,8 @@
 import model.CryptogramModel;
 import java.io.FileNotFoundException;
 import controller.CryptogramController;
+import controller.CryptogramGUIView;
+import javafx.application.Application;
 
 public class Cryptogram {
 	
@@ -51,14 +53,12 @@ public class Cryptogram {
 									new CryptogramTextView(cryptoControlObj);
 			
 			cryptoTextViewObj.gameLoop();
+			return;
 		}
 		
 		
-		// Read in cmd line argument "-window"
-		
-		
-		
-		// Default to "-window" in no command entered
+		// If cmd was "-window" or if no command entered
+		Application.launch(CryptogramGUIView.class, args);
 		
 		
 	}
