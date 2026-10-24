@@ -229,14 +229,17 @@ public class CryptogramController {
 	
 	/**
 	 * Calls the {@link model.CryptogramModel#lineWrapper()} method to have the
-	 * inputed text is wrapped to the nearest word at a max of 80 characters.
+	 * inputed text is wrapped to the nearest word at a max of wrapMax 
+	 * characters.
 	 * 
 	 * @param text A String that will manipulated to make it wrap
+	 * @param wrapMax An integer that holds the max length of characters for a
+	 * single line.
 	 * @return An {@code ArrayList<String>} where each element is a line that
-	 * the text is wrapped to the nearest word at a max of 80 characters.
+	 * the text is wrapped to the nearest word at a max of wrapMax characters.
 	 */
-	public ArrayList<String> performLineWrap(String text) {
-		return this.cryptoModelObj.lineWrapper(text);
+	public ArrayList<String> performLineWrap(String text, int wrapMax) {
+		return this.cryptoModelObj.lineWrapper(text, wrapMax);
 	}
 	
 	/**

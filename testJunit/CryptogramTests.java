@@ -605,6 +605,8 @@ class CryptogramTests {
 	 * Test Case 9: Runs the 
 	 * {@link CryptogramController#performLineWrap()} method on a String that is
 	 * exactly 80 characters so no wrapping should occur.
+	 * 
+	 * <p>Test wrapping when the max character is set to 80</p>
 	 */
 	@Test
 	@Order(25)
@@ -623,13 +625,16 @@ class CryptogramTests {
 		ArrayList<String> expectedOutput = new ArrayList<String>();
 		expectedOutput.add(testStr);
 		
-		assertEquals(expectedOutput,testCryptoControl.performLineWrap(testStr));
+		assertEquals(expectedOutput,
+								testCryptoControl.performLineWrap(testStr, 80));
 	}
 	
 	/**
 	 * Test Case 9.1: Runs the 
 	 * {@link CryptogramController#performLineWrap()} method on a String that is
 	 * exactly 81 characters so a wrapping of one character should occur.
+	 * 
+	 * <p>Test wrapping when the max character is set to 80</p>
 	 */
 	@Test
 	@Order(26)
@@ -648,7 +653,8 @@ class CryptogramTests {
 		expectedOutput.add("This sentence is a test sentence that does not have exactly eighty characters");
 		expectedOutput.add("inside it.");
 		
-		assertEquals(expectedOutput,testCryptoControl.performLineWrap(testStr));
+		assertEquals(expectedOutput,
+							testCryptoControl.performLineWrap(testStr, 80));
 	}
 	
 	/**
@@ -656,6 +662,8 @@ class CryptogramTests {
 	 * {@link CryptogramController#performLineWrap()} method on a String that is
 	 * exactly 80 characters when two chunks are added together with a space for
 	 * then the rest of the String wraps.
+	 * 
+	 * <p>Test wrapping when the max character is set to 80</p>
 	 */
 	@Test
 	@Order(27)
@@ -674,13 +682,16 @@ class CryptogramTests {
 		expectedOutput.add("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
 		expectedOutput.add("SSSS BBBB");
 		
-		assertEquals(expectedOutput,testCryptoControl.performLineWrap(testStr));
+		assertEquals(expectedOutput,
+								testCryptoControl.performLineWrap(testStr, 80));
 	}
 	
 	/**
 	 * Test Case 9.3: Runs the 
 	 * {@link CryptogramController#performLineWrap()} method on a String that is
 	 * exactly 80 characters when two chunks are added together.
+	 * 
+	 * <p>Test wrapping when the max character is set to 80</p>
 	 */
 	@Test
 	@Order(28)
@@ -698,7 +709,61 @@ class CryptogramTests {
 		ArrayList<String> expectedOutput = new ArrayList<String>();
 		expectedOutput.add("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
 		
-		assertEquals(expectedOutput,testCryptoControl.performLineWrap(testStr));
+		assertEquals(expectedOutput,
+								testCryptoControl.performLineWrap(testStr, 80));
+	}
+	
+	/**
+	 * Test Case 9.4: Runs the 
+	 * {@link CryptogramController#performLineWrap()} method on a String that is
+	 * 10 characters long and the max character wrapping is set to 5 characters.
+	 */
+	@Test
+	@Order(29)
+	void test9_4() {
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		
+		String testStr = "AA AA AA AA";
+		ArrayList<String> expectedOutput = new ArrayList<String>();
+		expectedOutput.add("AA AA");
+		expectedOutput.add("AA AA");
+		
+		assertEquals(expectedOutput,
+								testCryptoControl.performLineWrap(testStr, 5));
+	}
+	
+	/**
+	 * Test Case 9.5: Runs the 
+	 * {@link CryptogramController#performLineWrap()} method on a String that is
+	 * 11 characters long and the max character wrapping is set to 5 characters.
+	 */
+	@Test
+	@Order(30)
+	void test9_5() {
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		
+		String testStr = "AA AAA AA AA";
+		ArrayList<String> expectedOutput = new ArrayList<String>();
+		expectedOutput.add("AA");
+		expectedOutput.add("AAA");
+		expectedOutput.add("AA AA");
+		
+		assertEquals(expectedOutput,
+								testCryptoControl.performLineWrap(testStr, 5));
 	}
 	
 	/**
@@ -707,7 +772,7 @@ class CryptogramTests {
 	 * the output should replace all '_' with ' '.
 	 */
 	@Test
-	@Order(29)
+	@Order(31)
 	void test10() {
 		CryptogramModel testCryptoModel = null;
 		try {
@@ -733,7 +798,7 @@ class CryptogramTests {
 	 * cases end as well.</p>
 	 */
 	@Test
-	@Order(30)
+	@Order(31)
 	void test11() {
 		CryptogramModel testCryptoModel = null;
 		try {

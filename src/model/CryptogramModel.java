@@ -270,10 +270,8 @@ public class CryptogramModel extends Observable{
 	 * 
 	 * @param encryptedChar The encrypted char, key for the decryptionHMap
 	 * field.
-	 * 
 	 * @param replacementChar The replacement char the user thinks decrypts the
 	 * character.
-	 * 
 	 * @return A boolean, true that the replacement was executed. False that it
 	 * was not executed. 
 	 */
@@ -537,24 +535,26 @@ public class CryptogramModel extends Observable{
 	
 	/**
 	 * Splits a String at whitespace, loops through and make sure the
-	 * String is not more than 80 characters a line. 
+	 * String is not more than the inputed number wrapMax characters a line. 
 	 * 
 	 * <p>Splits the text parameter at whitespace. Loops through the the split
 	 * text chunks. A clone of the currentLine is made which is then added onto
-	 * and tested to see if an added chunk will fit within the {@code <=} 80
-	 * character limit. If the added chunk with the line is exactly 80
-	 * characters it is added to the {@code ArrayList<String>}. If the added
-	 * chunk with the line is greater than 80 characters it adds the line
-	 * without the chunk added to the list and makes the chunk the starting
+	 * and tested to see if an added chunk will fit within the {@code <=} 
+	 * wrapMax character limit. If the added chunk with the line is exactly
+	 * wrapMax characters it is added to the {@code ArrayList<String>}. If the
+	 * added chunk with the line is greater than wrapMax characters it adds the
+	 * line without the chunk added to the list and makes the chunk the starting
 	 * part of the next line. Method assumes the String is not empty.</p>
 	 * 
 	 * @param text A String either the encrypted Quote or the decrypted Quote.
+	 * @param wrapMax An integer that holds the max length of characters for a
+	 * single line.
 	 * @return An {@code ArrayList<String>} where each element in the list is
-	 * a separate line that is {@code <=} 80 characters long.
+	 * a separate line that is {@code <=} wrapMax characters long.
 	 */
-	public ArrayList<String> lineWrapper(String text) {
+	public ArrayList<String> lineWrapper(String text, int wrapMax) {
 		
-		// List to hold the <= 80 char lines
+		// List to hold the <= wrapMax char in lines
 		ArrayList<String> textList = new ArrayList<>();
 		
 		// Split the userProgStr by white space
@@ -567,8 +567,8 @@ public class CryptogramModel extends Observable{
 			// Have tempLine start of the base of userLine
 			String tempLine = userLine;
 			
-			// If the line is < 80 add next chunk in to the temp line
-			if (tempLine.length() < 80) {
+			// If the line is < wrapMax add next chunk in to the temp line
+			if (tempLine.length() < wrapMax) {
 				
 				// If empty from last iteration do not start with space
 				if (tempLine != "") {
@@ -580,15 +580,15 @@ public class CryptogramModel extends Observable{
 				}
 			}
 			
-			// If after already adding in the chunk it is 80 char add to list
-			if (tempLine.length() == 80) {
+			// If after already adding in chunk it is wrapMax char add to list
+			if (tempLine.length() == wrapMax) {
 				textList.add(tempLine); // Add the updated line
 				userLine = ""; // start new line empty
 				continue;
 			}
 
 			// If it is above do not add in the chunk we just did
-			if (tempLine.length() > 80) {
+			if (tempLine.length() > wrapMax) {
 				textList.add(userLine); // Add in the line unchanged
 				userLine = userProgSplit[i]; // put chunk to next line
 				continue;

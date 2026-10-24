@@ -108,9 +108,9 @@ public class CryptogramTextView {
 	
 		// List to hold the <= 80 char lines for encryp and decryp
 		ArrayList<String> encrypArrList = 
-								this.cryptoControl.performLineWrap(encrypQuote);
+							this.cryptoControl.performLineWrap(encrypQuote, 80);
 		ArrayList<String> userProgArrList = 
-								this.cryptoControl.performLineWrap(userProgStr);
+							this.cryptoControl.performLineWrap(userProgStr, 80);
 		
 		for (int i = 0; i < encrypArrList.size(); i++) {
 			
