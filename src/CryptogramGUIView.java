@@ -10,10 +10,14 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
-
+import javafx.scene.layout.VBox;
+import javafx.scene.control.TextField;
 import model.CryptogramModel;
 
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 
 import controller.CryptogramController;
 
@@ -42,6 +46,30 @@ public class CryptogramGUIView extends Application {
 		
 		// 900 pixels wide and 400 pixels tall
 		Scene scene = new Scene(borderLayout, 900, 400);
+		
+		// Create the Grid pane
+		GridPane gameGrid = new GridPane();
+		
+		// Create the Vbox for input and ecrypted letter
+		VBox vbox = new VBox();
+		
+		//vbox.getChildren(); // get the containers internal list of child
+		vbox.getChildren().addAll(new Button(":)"), new Button(":("));
+		
+		gameGrid.add(vbox, 0, 0);
+		
+		// Add the gird pane to the borderLayout
+		borderLayout.setLeft(gameGrid);
+		
+		
+		HashMap<Character, ArrayList<TextField>> textfieldHMap = 
+													this.createTextFieldMap();
+		
+		//System.out.println(textfieldHMap.toString());
+		
+		
+		
+		
 		
 		
 		
@@ -81,5 +109,37 @@ public class CryptogramGUIView extends Application {
 		}
 		return true;
 	}
+	
+	// make a hashmap, key unique letter encrypted value list of text fields
+	private HashMap<Character, ArrayList<TextField>> createTextFieldMap() {
+		
+		// HashMap: Key encryp char, value list text field that share that key
+		HashMap<Character, ArrayList<TextField>> hMap = new HashMap<>();
+		
+		// Get the encryptedQuote
+		String encrypStr = this.cryptoControl.getEncryptedQuote();
+		
+		// loop through the Encrypted String
+		for (int i = 0; i < encrypStr.length(); ++i) {
+			Character currChar = encrypStr.charAt(i); // curr char
+			
+			// Skip none alphabetical characters
+			if (!Character.isAlphabetic(currChar)) {
+				continue;
+			}
+			
+			if (!hMap.keySet().contains(currChar)) {
+				
+				// Create the ArrayList for the text fields
+				ArrayList<TextField> fieldList = new ArrayList<>();
+				
+				// Put the Key, value pair in the Hash Map
+				hMap.put(currChar, fieldList);
+			}
+		}
+		
+		return hMap;
+	}
+	
 
 }

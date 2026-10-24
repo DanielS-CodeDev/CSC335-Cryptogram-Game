@@ -69,7 +69,7 @@ public class CryptogramController {
 	}
 	
 	/**
-	 * Gets the encrypted quote.
+	 * Gets the encrypted quote that is in all CAPs.
 	 * 
 	 * <p>Calls the {@link model.CryptogramModel#getEncryptedString()} method
 	 * to retrieve the String.</p>
