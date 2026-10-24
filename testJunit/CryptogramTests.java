@@ -429,46 +429,15 @@ class CryptogramTests {
 		assertEquals('B', testCryptoControl.hintCommand());	
 	}
 	
-	
 	/**
-	 * Test Case 4: Tests line wrapping and making the default values appear to
-	 * be a ' '.
-	 */
-	@Test
-	@Order(17)
-	void test4() {
-		// Create the class objects to test code
-		CryptogramModel testCryptoModel = null;
-		try {
-			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
-		CryptogramController testCryptoControl = new 
-										CryptogramController(testCryptoModel);
-		CryptogramTextView testTextViewControl = new 
-										CryptogramTextView(testCryptoControl);
-
-		String expectedString = "                                                                              \n"
-				+ "HKVHOC IGMJ HC SP BDJ QLO VDG JUMC LT AHSUBHSUSUQ OGLF IGMJ VSKK YJ H NSGKJUB \n"
-				+ "\n"
-				+ "                                    -            \n"
-				+ "TCOIDGTHBD VDG EUGVC VDJFJ OGL KSNJ - XGDU VGGMC \n"
-				+ "\n";
-		testTextViewControl.update(null, null);
-		
-		//assertEquals(expectedString, acutalString);
-	}
-	
-	/**
-	 * Test Case 5: Tests the getUserProgress method.
+	 * Test Case 4: Tests the getUserProgress method.
 	 * 
 	 * <p>The userProgress method includes the default values '_' when the user
 	 * has yet to put a guess for the encryption of a character.</p>
 	 */
 	@Test
-	@Order(18)
-	void test5() {
+	@Order(17)
+	void test4() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -485,15 +454,14 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 6: Runs the help command and the
-	 * {@link CryptogramController#printGameView()} method. 
+	 * Test Case 5: Runs the help command method. 
 	 * 
-	 * <p>Not simple to have assert see simple printer methods. These methods
-	 * print to the terminal.</p>
+	 * <p>Not simple to have assert see simple printer methods. The method
+	 * prints to the terminal.</p>
 	 */
 	@Test
-	@Order(19)
-	void test6() {
+	@Order(18)
+	void test5() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -507,18 +475,15 @@ class CryptogramTests {
 
 		testTextViewControl.processCommands("help");	
 		assertTrue(true, "Help command was printed.");
-		
-		testCryptoControl.printGameView();
-		assertTrue(true, "Print game view was printed");
 	}
 	
 	/**
-	 * Test Case 7: Runs the {@link CryptogramController#isLetter()} method with
+	 * Test Case 6: Runs the {@link CryptogramController#isLetter()} method with
 	 * valid inputs (alphabetical letters) that should return true. 
 	 */
 	@Test
-	@Order(20)
-	void test7() {
+	@Order(19)
+	void test6() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -533,13 +498,13 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 7.1: Runs the {@link CryptogramController#isLetter()} method
+	 * Test Case 6.1: Runs the {@link CryptogramController#isLetter()} method
 	 * with invalid inputs (alphabetical letters with non ones) that should
 	 * return false. 
 	 */
 	@Test
-	@Order(21)
-	void test7_1() {
+	@Order(20)
+	void test6_1() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -554,12 +519,12 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 8: Runs the {@link CryptogramController#isSingleChar()} method
+	 * Test Case 7: Runs the {@link CryptogramController#isSingleChar()} method
 	 * with valid inputs (Strings of length 1) that should return true. 
 	 */
 	@Test
-	@Order(22)
-	void test8() {
+	@Order(21)
+	void test7() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -574,13 +539,13 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 8.1: Runs the {@link CryptogramController#isSingleChar()}
+	 * Test Case 7.1: Runs the {@link CryptogramController#isSingleChar()}
 	 * method with invalid inputs (Strings that are not length 1) that should 
 	 * return false. 
 	 */
 	@Test
-	@Order(23)
-	void test8_1() {
+	@Order(22)
+	void test7_1() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -595,14 +560,14 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 9: Runs the 
+	 * Test Case 8: Runs the 
 	 * {@link CryptogramController#isReplacementOption()} method with valid
 	 * input (String that is capitalized with a single letter) that should
 	 * return true. 
 	 */
 	@Test
-	@Order(24)
-	void test9() {
+	@Order(23)
+	void test8() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -616,14 +581,14 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 9.1: Runs the 
+	 * Test Case 8.1: Runs the 
 	 * {@link CryptogramController#isReplacementOption()} method with valid
 	 * input (String that is capitalized with a single letter) that should
 	 * return false when it is not in the encrypted quote. 
 	 */
 	@Test
-	@Order(25)
-	void test9_1() {
+	@Order(24)
+	void test8_1() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -637,13 +602,13 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 10: Runs the 
+	 * Test Case 9: Runs the 
 	 * {@link CryptogramController#performLineWrap()} method on a String that is
 	 * exactly 80 characters so no wrapping should occur.
 	 */
 	@Test
-	@Order(26)
-	void test10() {
+	@Order(25)
+	void test9() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -662,13 +627,13 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 10.1: Runs the 
+	 * Test Case 9.1: Runs the 
 	 * {@link CryptogramController#performLineWrap()} method on a String that is
 	 * exactly 81 characters so a wrapping of one character should occur.
 	 */
 	@Test
-	@Order(27)
-	void test10_1() {
+	@Order(26)
+	void test9_1() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -687,14 +652,14 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 10.2: Runs the 
+	 * Test Case 9.2: Runs the 
 	 * {@link CryptogramController#performLineWrap()} method on a String that is
 	 * exactly 80 characters when two chunks are added together with a space for
 	 * then the rest of the String wraps.
 	 */
 	@Test
-	@Order(28)
-	void test10_2() {
+	@Order(27)
+	void test9_2() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -713,13 +678,13 @@ class CryptogramTests {
 	}
 	
 	/**
-	 * Test Case 10.3: Runs the 
+	 * Test Case 9.3: Runs the 
 	 * {@link CryptogramController#performLineWrap()} method on a String that is
 	 * exactly 80 characters when two chunks are added together.
 	 */
 	@Test
 	@Order(28)
-	void test10_3() {
+	void test9_3() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
@@ -735,9 +700,30 @@ class CryptogramTests {
 		
 		assertEquals(expectedOutput,testCryptoControl.performLineWrap(testStr));
 	}
-
 	
-	// Add test case for hide default
+	/**
+	 * Test Case 10: Runs the 
+	 * {@link CryptogramController#hideDefaultValues()} method on a String and
+	 * the output should replace all '_' with ' '.
+	 */
+	@Test
+	@Order(29)
+	void test10() {
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		CryptogramController testCryptoControl = new 
+										CryptogramController(testCryptoModel);
+		
+		String testInputStr = "This_is_a_test_String";
+		String expectedStr = "This is a test String";
+		
+		assertEquals(expectedStr, 
+							testCryptoControl.hideDefaultValues(testInputStr));
+	}
 
 	/**
 	 * Test Case 11: Runs the exit command.
@@ -747,7 +733,7 @@ class CryptogramTests {
 	 * cases end as well.</p>
 	 */
 	@Test
-	@Order(29)
+	@Order(30)
 	void test11() {
 		CryptogramModel testCryptoModel = null;
 		try {
@@ -760,10 +746,5 @@ class CryptogramTests {
 		CryptogramTextView testTextViewControl = new 
 										CryptogramTextView(testCryptoControl);
 		testTextViewControl.processCommands("exit");	
-	}
-	
-	
-	
-	
-	
+	}	
 }

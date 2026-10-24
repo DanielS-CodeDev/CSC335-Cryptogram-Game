@@ -204,7 +204,7 @@ public class CryptogramController {
 	 * Executes the Hint Command.
 	 * 
 	 * <p>Executes the command by calling the
-	 * {@link  model.CryptogramModel#getHintPair()} method and then using the
+	 * {@link model.CryptogramModel#getHintPair()} method and then using the
 	 * {@link #makeReplacement(char letterToReplace, char replacementLetter)}
 	 * method.
 	 * 
@@ -225,27 +225,29 @@ public class CryptogramController {
 	}
 
 	
-	// -- Wrapping text Print -- 
+	// -- Wrapping text -- 
 	
 	/**
-	 * Prints the game progress to the terminal.
+	 * Calls the {@link model.CryptogramModel#lineWrapper()} method to have the
+	 * inputed text is wrapped to the nearest word at a max of 80 characters.
 	 * 
-	 * <p>Uses the {@link model.CryptogramModel#gameViewStr()} to make sure the
-	 * text is wrapped at 80 characters.</p>
-	 * 
+	 * @param text A String that will manipulated to make it wrap
+	 * @return An {@code ArrayList<String>} where each element is a line that
+	 * the text is wrapped to the nearest word at a max of 80 characters.
 	 */
-	public void printGameView() {
-		//System.out.println("\n\n" + this.cryptoModelObj.gameViewStr());       // Will need to remove this to textview
-	}
-	
 	public ArrayList<String> performLineWrap(String text) {
 		return this.cryptoModelObj.lineWrapper(text);
 	}
 	
+	/**
+	 * Calls the {@link model.CryptogramModel#hideDefaultValues()} method to
+	 * replace all the '_' in the String with ' '.
+	 * 
+	 * @param text A String that includes '_' that will be replaced.
+	 * @return A String which is the same String as the input text but with the
+	 * '_' replaced with ' '.
+	 */
 	public String hideDefaultValues(String text) {
 		return this.cryptoModelObj.hideDefaultValues(text);
 	}
-	
-	
-	
 }

@@ -50,9 +50,6 @@ public class Cryptogram {
 			CryptogramTextView cryptoTextViewObj = 
 									new CryptogramTextView(cryptoControlObj);
 			
-			// Have text view observe model
-			cryptoModelObj.addObserver(cryptoTextViewObj);
-			
 			cryptoTextViewObj.gameLoop();
 		}
 		

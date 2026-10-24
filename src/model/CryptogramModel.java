@@ -501,46 +501,6 @@ public class CryptogramModel extends Observable{
 	// -- Wrapping of text Logic --
 	
 	/**
-	 * Creates a String containing the encrypted and decrypted quote that has a
-	 * 80 character limit per line (text wrapping).
-	 * 
-	 * <p>Uses the {@link #lineWrapper(String text)} method on both the
-	 * encrypted quote and decrypted user progress Strings to make an
-	 * {@code ArrayList<String>} that each element is a line with 80 characters
-	 * max. Then the method loops and makes a String with the user progress on
-	 * top and the encrypted quote on the bottom. Since the user progress
-	 * default value is a '_' the {@link hidDefaultValue(String text)} method
-	 * is called to make the user progress String more presentable.</p>
-	 * 
-	 * @return A String that includes the encrypted quote on top of the
-	 * decrypted user progress String that includes text wrapping at the
-	 * 80 character limit.
-	 */
-	public String gameViewStrRemove() {
-		
-		String gameStr = ""; // String to present progress and encryption
-		
-		// Get the userStr and the encryQuote
-		String userProgStr = getDecryptedString();
-		String encrypQuote = this.encryptedStr;
-	
-		// List to hold the <= 80 char lines for encryp and decryp
-		ArrayList<String> encrypArrList = lineWrapper(encrypQuote);
-		ArrayList<String> userProgArrList = lineWrapper(userProgStr);
-		
-		for (int i = 0; i < encrypArrList.size(); i++) {
-			
-			String encrypLine = encrypArrList.get(i);
-			String progLine = userProgArrList.get(i);
-			
-			// Add the lines together in a String
-			gameStr += hideDefaultValues(progLine) + "\n";
-			gameStr += encrypLine + "\n\n";
-		}
-		return gameStr;
-	}
-	
-	/**
 	 * Creates a presentable decrypted String that replaces the default '_' with
 	 * ' ', helper method.
 	 * 

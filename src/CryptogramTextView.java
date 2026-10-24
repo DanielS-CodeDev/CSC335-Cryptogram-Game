@@ -12,11 +12,8 @@ import controller.CryptogramController;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
-import java.util.Observable;
-import java.util.Observer;
 
-@SuppressWarnings("deprecation")
-public class CryptogramTextView implements Observer{
+public class CryptogramTextView {
 	
 	/**
 	 * Enumerated type to hold types of commands for the game which is used for
@@ -41,10 +38,6 @@ public class CryptogramTextView implements Observer{
 		
 	}
 	
-	public void update(Observable o, Object arg) {
-		System.out.println("\n\n" + this.gameViewStr()); // Print game progress
-	}
-	
 	/**
 	 * Game loop for the text version of the game.
 	 * 
@@ -65,7 +58,9 @@ public class CryptogramTextView implements Observer{
 		while (!this.cryptoControl.isGameOver()) {
 			
 			this.userInput(inputScanner); // Process User Input
+			System.out.println("\n\n" + this.gameViewStr());
 		}
+		
 		inputScanner.close(); // Close the inputScanner
 		System.out.println("\nYou got it!"); // Game finished message
 	}
