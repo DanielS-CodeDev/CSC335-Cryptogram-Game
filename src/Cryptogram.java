@@ -14,7 +14,6 @@
 import model.CryptogramModel;
 import java.io.FileNotFoundException;
 import controller.CryptogramController;
-import controller.CryptogramGUIView;
 import javafx.application.Application;
 
 public class Cryptogram {
@@ -43,8 +42,8 @@ public class Cryptogram {
 			System.exit(0);
 		}
 		
-		CryptogramController cryptoControlObj = new CryptogramController(
-																cryptoModelObj);
+		CryptogramController cryptoControlObj = new 
+										CryptogramController(cryptoModelObj);
 		// Read in cmd line argument "-text"
 		if (args[0].equals("-text")) {
 			
