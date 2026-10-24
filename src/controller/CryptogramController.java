@@ -8,6 +8,7 @@
  */
 
 package controller;
+import java.util.ArrayList;
 import java.util.Map;
 
 import model.CryptogramModel;
@@ -234,6 +235,17 @@ public class CryptogramController {
 	 * 
 	 */
 	public void printGameView() {
-		System.out.println("\n\n" + this.cryptoModelObj.gameViewStr());       // Will need to remove this to textview
+		//System.out.println("\n\n" + this.cryptoModelObj.gameViewStr());       // Will need to remove this to textview
 	}
+	
+	public ArrayList<String> performLineWrap(String text) {
+		return this.cryptoModelObj.lineWrapper(text);
+	}
+	
+	public String hideDefaultValues(String text) {
+		return this.cryptoModelObj.hideDefaultValues(text);
+	}
+	
+	
+	
 }

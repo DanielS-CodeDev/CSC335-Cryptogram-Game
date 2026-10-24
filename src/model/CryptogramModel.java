@@ -14,9 +14,11 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Observable;
 import java.util.Random;
 
-public class CryptogramModel {
+@SuppressWarnings("deprecation")
+public class CryptogramModel extends Observable{
 
 	/**
 	 * ArrayMap; Key: true alpha letter, Value: encrypted value.
@@ -37,7 +39,7 @@ public class CryptogramModel {
 	 * The game's quote that is not encrypted. That is all upper case.
 	 */
 	private String quote;
-    
+	
 	/**
 	 * Constructor of the CryptogramModel class.
 	 * 
@@ -74,6 +76,7 @@ public class CryptogramModel {
 		this.encryptedStr = createGameStr(this.encryptedArrMap, this.quote);
 		this.decryptionArrMap = createDecryHMap(); //create default decryp. HMap
 	}
+	
 	/**
 	 * Creates a {@code ArrayList<String>} to hold all the quotes from the text
 	 * file.
@@ -292,6 +295,12 @@ public class CryptogramModel {
 		// Update the users decryption ArrayMap with Capital Characters
 		// Key: encryptedChar, Value: replacementChar
 		this.decryptionArrMap.put(charKey, charValue);	
+		
+		setChanged(); // mark that the state change has occurred
+		
+		// notify the observers looking at model by passing users updated Map
+		notifyObservers(this.decryptionArrMap);
+		
 		return true;
 	}
 	
@@ -507,7 +516,7 @@ public class CryptogramModel {
 	 * decrypted user progress String that includes text wrapping at the
 	 * 80 character limit.
 	 */
-	public String gameViewStr() {
+	public String gameViewStrRemove() {
 		
 		String gameStr = ""; // String to present progress and encryption
 		
@@ -525,7 +534,7 @@ public class CryptogramModel {
 			String progLine = userProgArrList.get(i);
 			
 			// Add the lines together in a String
-			gameStr += hidDefaultValue(progLine) + "\n";
+			gameStr += hideDefaultValues(progLine) + "\n";
 			gameStr += encrypLine + "\n\n";
 		}
 		return gameStr;
@@ -541,7 +550,7 @@ public class CryptogramModel {
 	 * @param text A String most likely the decrypted String with '_' in it.
 	 * @return A String, without the default '_' replaces with ' '.
 	 */
-	private String hidDefaultValue(String text) {
+	public String hideDefaultValues(String text) {
 		
 		// If '_' is in String replace it, if not do nothing
 		if (text.contains("_")) {
@@ -577,48 +586,56 @@ public class CryptogramModel {
 	 * characters it is added to the {@code ArrayList<String>}. If the added
 	 * chunk with the line is greater than 80 characters it adds the line
 	 * without the chunk added to the list and makes the chunk the starting
-	 * part of the next line.</p>
+	 * part of the next line. Method assumes the String is not empty.</p>
 	 * 
 	 * @param text A String either the encrypted Quote or the decrypted Quote.
 	 * @return An {@code ArrayList<String>} where each element in the list is
 	 * a separate line that is {@code <=} 80 characters long.
 	 */
-	private ArrayList<String> lineWrapper(String text) {
+	public ArrayList<String> lineWrapper(String text) {
 		
 		// List to hold the <= 80 char lines
 		ArrayList<String> textList = new ArrayList<>();
 		
 		// Split the userProgStr by white space
 		String[] userProgSplit = text.strip().split(" ");
-		String userLine = ""; // Var to hold what is in the line
+		String userLine = userProgSplit[0]; // Start sentence with first word
 		
 		// Loop through the text split by white space
-		for (int i = 0; i < userProgSplit.length; i++) {
+		for (int i = 1; i < userProgSplit.length; i++) {
 			
-			String currUserLine = userLine;
+			// Have tempLine start of the base of userLine
+			String tempLine = userLine;
 			
-			// If the line is < 80 add next chunk
-			if (currUserLine.length() < 80) {
-				currUserLine += userProgSplit[i]; 	// Add in the next chunk
+			// If the line is < 80 add next chunk in to the temp line
+			if (tempLine.length() < 80) {
 				
+				// If empty from last iteration do not start with space
+				if (tempLine != "") {
+					tempLine += " " + userProgSplit[i];
+				}
+				
+				else {
+					tempLine += userProgSplit[i];
+				}
 			}
 			
 			// If after already adding in the chunk it is 80 char add to list
-			if (currUserLine.length() == 80) {
-				textList.add(currUserLine); // Add the updated line
+			if (tempLine.length() == 80) {
+				textList.add(tempLine); // Add the updated line
 				userLine = ""; // start new line empty
 				continue;
 			}
 
 			// If it is above do not add in the chunk we just did
-			if (currUserLine.length() > 80) {
+			if (tempLine.length() > 80) {
 				textList.add(userLine); // Add in the line unchanged
-				userLine = userProgSplit[i] + " "; // put chunk to next line
+				userLine = userProgSplit[i]; // put chunk to next line
 				continue;
 			}
 			
-			// Commit and make userLine is the updated line
-			userLine = currUserLine + " ";
+			// Commit and make templine the userLine
+			userLine = tempLine;
 		}
 		
 		// On the way out if loop didn't add line add it to the list
