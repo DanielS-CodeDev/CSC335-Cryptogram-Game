@@ -9,12 +9,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
+
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Label;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -26,7 +27,14 @@ import controller.CryptogramController;
 
 public class CryptogramGUIView extends Application {
 	
+	/**
+	 * A CryptogramModel instance.
+	 */
 	private CryptogramModel cryptoModel;
+	
+	/**
+	 * A CryptogramController instance.
+	 */
 	private CryptogramController cryptoControl;
 	
 	@Override
@@ -40,17 +48,16 @@ public class CryptogramGUIView extends Application {
 		// Create the controller
 		this.cryptoControl = new CryptogramController(this.cryptoModel);
 		
+		// -- Create Window --
 		
-		// Set the window title
-		programStage.setTitle("Cryptograms");
-		
-		BorderPane borderLayout = new BorderPane();
+		programStage.setTitle("Cryptograms"); // Set the window title
+		BorderPane borderLayout = new BorderPane(); // layout with borderpane
 		
 		// 900 pixels wide and 400 pixels tall
 		Scene scene = new Scene(borderLayout, 900, 400);
 		
-		// Create the Grid pane
-		GridPane gameGrid = new GridPane();
+		// Create Grid pane that will hold text boxes and encrypted letters
+		GridPane gameGrid = new GridPane(); 
 		
 		// Create the HashMap to store like text fields with same encry letter
 		HashMap<Character, ArrayList<TextField>> textfieldHMap = 
@@ -59,10 +66,8 @@ public class CryptogramGUIView extends Application {
 		// Get the encrypted quote
 		String encrypQuote = this.cryptoControl.getEncryptedQuote();
 
-		
+		// Fill in the grid pane with VBoxs
 		fillGameBoard(encrypQuote, gameGrid, textfieldHMap);
-		
-		
 		
 		// Add the gird pane to the borderLayout
 		borderLayout.setLeft(gameGrid);
@@ -141,7 +146,24 @@ public class CryptogramGUIView extends Application {
 		return hMap;
 	}
 	
-	private void fillGameBoard(String encrypQuote, GridPane grameGrid, 
+	/**
+	 * Fills in the GridPane (gameGrid) by adding a VBox with a text field and
+	 * a label for each character in the encrypted quote.
+	 * 
+	 * <p>Method gets the line wrap for 30 characters then it loops line by line
+	 * and then character by character to create the VBox. The method calls the
+	 * {@link #createEncrypTextVBox()} method to create the VBox for the
+	 * character. Adding to the grid pane you add with column first and then
+	 * row. The column is the character in the line and the row is the specific
+	 * line.</p>
+	 * 
+	 * @param encrypQuote A String that holds a quote that is encrypted.
+	 * @param grameGrid A GridPane that is being add to with VBoxs.
+	 * @param textFieldHMap A {@code HashMap<Character, ArrayList<TextField>>}
+	 * that holds the keys as encrypted letters and the value is a list of all
+	 * the text field objects that share the same encrypted letter. 
+	 */
+	private void fillGameBoard(String encrypQuote, GridPane gameGrid, 
 		HashMap<Character, ArrayList<TextField>> textFieldHMap) {
 		
 		// Each line is at a max of 30 characters
@@ -156,39 +178,91 @@ public class CryptogramGUIView extends Application {
 			// Loop character by character in the line
 			for (int j = 0; j < currLine.length(); ++j) {
 				
-				// Get the current Character
-				char currChar = currLine.charAt(j);
+				char currChar = currLine.charAt(j); // Get the current Character
 				
-				// Create textbox
-				TextField textBox = new TextField();
-				
-				// Make the column count 1 (char wide) for the text box
-				textBox.setPrefColumnCount(1);
-				
-				// Add textfield to the hashmap
-				//ArrayList<TextField> txtFieldList = textFieldHMap.get(currChar);
-				//txtFieldList.add(textBox);
-				
-				// Create the encrypted label
-				Label encrypCharLabel = new Label(String.valueOf(currChar));
-				
-				// Max the character VBox
-				VBox charVBox = new VBox();
-				charVBox.setAlignment(Pos.CENTER); // center components to the middle of the vBox
-				
-				// Get container internal list and add the two components
-				charVBox.getChildren().addAll(textBox, encrypCharLabel);
+				// Create the VBox for the current character
+				VBox charVBox = createEncrypTextVBox(currChar, textFieldHMap);
 				
 				// Add VBox to gridpane, (col, row)
-				grameGrid.add(charVBox, j, i);
-				
-				
+				gameGrid.add(charVBox, j, i);
 			}
+		}
+	}
+	
+	/**
+	 * Creates the VBox for the gameboard grid with the current character.
+	 * 
+	 * <p>Calls the {@link #createGameBoardTextField()} to create the text field
+	 * and also add it to the textFieldHMap. This method creates the text field
+	 * label vertical pair for one character. This method is called in the
+	 * {@link #fillGameBoard()} method.</p>
+	 * 
+	 * @param currChar A character either a encrypted letter or a special
+	 * character.
+	 * @param textFieldHMap A {@code HashMap<Character, ArrayList<TextField>>}
+	 * that holds the keys as encrypted letters and the value is a list of all
+	 * the text field objects that share the same encrypted letter.
+	 * @return A VBox object that contains a text field object on top of a
+	 * label for the currChar.
+	 */
+	private VBox createEncrypTextVBox(char currChar,
+			HashMap<Character, ArrayList<TextField>> textFieldHMap) {
+		
+		// Create the textfield and add it to the Hash Map
+		TextField textBox = createGameBoardTextField(currChar, textFieldHMap);
+		
+		// Create the encrypted label
+		Label encrypCharLabel = new Label(String.valueOf(currChar));
+		
+		// Create VBox and center components to the middle of the VBox
+		VBox charVBox = new VBox();
+		charVBox.setAlignment(Pos.CENTER);
+		
+		// Get container internal list and add the two components
+		charVBox.getChildren().addAll(textBox, encrypCharLabel);
+		
+		return charVBox;
+	}
+	
+	/**
+	 * Creates the text field for the VBox for a specific encrypted character.
+	 * 
+	 * <p>If the currChar is not a alphabetical letter then the text field text
+	 * is set to that character and the text field interaction is turned 
+	 * off. Method is used in the {@link #createEncrypTextVBox()} method.</p>
+	 * 
+	 * @param currChar A character either a encrypted letter or a special
+	 * character.
+	 * @param textFieldHMap A {@code HashMap<Character, ArrayList<TextField>>}
+	 * that holds the keys as encrypted letters and the value is a list of all
+	 * the text field objects that share the same encrypted letter.
+	 * @return A TextField object that is set up with center text and if the
+	 * currChar is a special character the text is set and the TextField object
+	 * interaction is disabled.
+	 */
+	private TextField createGameBoardTextField(char currChar,
+			HashMap<Character, ArrayList<TextField>> textFieldHMap) {
+		
+		TextField textBox = new TextField(); // Create textbox
+		textBox.setAlignment(Pos.CENTER); // set text alignment to center
+		
+		// Make the column count 1 (char wide) for the text box
+		textBox.setPrefColumnCount(1);
+		
+		if (Character.isLetter(currChar)) {
 			
-			
+			// Add the text box to the textFieldHMap
+			ArrayList<TextField> txtFieldList = textFieldHMap.get(currChar);
+			txtFieldList.add(textBox);
 		}
 		
+		// When currChar is not a letter set the text and disable to box
+		else {
+			textBox.setText(String.valueOf(currChar));
+			textBox.setDisable(true);
+		}
 		
+		return textBox;
 	}
 	
 
