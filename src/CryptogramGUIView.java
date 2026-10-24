@@ -16,7 +16,6 @@ import model.CryptogramModel;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 
 import controller.CryptogramController;
@@ -50,29 +49,32 @@ public class CryptogramGUIView extends Application {
 		// Create the Grid pane
 		GridPane gameGrid = new GridPane();
 		
-		// Create the Vbox for input and ecrypted letter
-		VBox vbox = new VBox();
-		
-		//vbox.getChildren(); // get the containers internal list of child
-		vbox.getChildren().addAll(new Button(":)"), new Button(":("));
-		
-		gameGrid.add(vbox, 0, 0);
-		
-		// Add the gird pane to the borderLayout
-		borderLayout.setLeft(gameGrid);
-		
-		
+		// Create the HashMap to store like text fields with same encry letter
 		HashMap<Character, ArrayList<TextField>> textfieldHMap = 
 													this.createTextFieldMap();
 		
-		//System.out.println(textfieldHMap.toString());
+		System.out.println(textfieldHMap.toString());
 		
 		
 		
 		
 		
+		// Below is some tests
 		
+		// Create the Vbox for input and ecrypted letter
+		VBox vbox = new VBox();
+		VBox vbox1 = new VBox();
 		
+		//vbox.getChildren(); // get the containers internal list of child
+		vbox.getChildren().addAll(new Button(":)"), new Button(":("));
+		vbox1.getChildren().addAll(new Button("::"), new Button(";;"));
+		
+						// column, row
+		gameGrid.add(vbox, 0, 0);
+		gameGrid.add(vbox1, 4, 0);
+		
+		// Add the gird pane to the borderLayout
+		borderLayout.setLeft(gameGrid);
 		
 		
 		programStage.setScene(scene);
