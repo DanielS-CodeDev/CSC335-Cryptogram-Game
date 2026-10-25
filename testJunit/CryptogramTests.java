@@ -24,6 +24,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Random;
 
 // Tells JUnit to order tests using @Order so JUnit doesn't test in random order
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -770,17 +771,56 @@ class CryptogramTests {
 		assertEquals(expectedOutput,
 								testCryptoControl.performLineWrap(testStr, 5));
 	}
+	
+	/**
+	 * TestCase 10: Tests to make sure that the encrypted letters do not match
+	 * the answer letters.
+	 */
+	@Test
+	@Order(31)
+	void test10() {
+		CryptogramModel testCryptoModel = null;
+		try {
+			testCryptoModel = new CryptogramModel(23, "quotes.txt");
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		
+		String encrypStr = testCryptoModel.getEncryptedString();
+		String answer = testCryptoModel.getAnswer();
+		boolean outComeFlag = true; // Start off that its valid
+		
+		// Loop through and check if answer and encryp str letters match or not
+		for (int i = 0; i < answer.length(); ++i) {
+			
+			char encrypChar = encrypStr.charAt(i);
+			char answerChar = answer.charAt(i);
+			
+			// If its not a letter do not compare
+			if (!Character.isLetter(encrypChar) ||
+					!Character.isLetter(answerChar)) {
+				continue;
+			}
+			
+			if (encrypStr.charAt(i) == answer.charAt(i)) {
+				outComeFlag = false;
+				break;
+			}
+		}
+		assertEquals(true, outComeFlag);
+	}
+	
 
 	/**
-	 * Test Case 10: Runs the exit command.
+	 * Test Case 11: Runs the exit command.
 	 * 
 	 * <p>It may seem that this test case fails but it does not since the
 	 * program uses {@code System.exit(0)} it kills the program so the test
 	 * cases end as well.</p>
 	 */
 	@Test
-	@Order(30)
-	void test10() {
+	@Order(31)
+	void test11() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");

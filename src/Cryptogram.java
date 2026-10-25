@@ -2,10 +2,10 @@
  * Main project file for the Cryptogram solver game. Reads command line
  * arguments to determine how the game will be displayed. If the argument is
  * "-text" then the game will be presented in the terminal in text form. If
- * the command was "-window" then the game will be presented with GUI. If not
+ * the command was "-window" then the game will be presented with GUI. If no
  * command is presented then by default the GUI will be displayed. The game
- * picks a quote from 'quotes.txt' and encrypted it. The user must guess the
- * decryption utilizing different commands.
+ * picks a quote from 'quotes.txt' and encrypted it. The user must decrypted the
+ * quote. They can use hints to help them solve the puzzle.
  * 
  *  @author Daniel Shapiro
  *  @version 3.0

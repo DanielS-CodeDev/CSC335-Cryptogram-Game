@@ -48,24 +48,28 @@ public class CryptogramController {
 	 * Performs the player decryption without checking if the replacementLetter
 	 * is already in use.
 	 * 
-	 * Calls the {@link model.CryptogramModel#setReplacement(char encryptedChar,
+	 * <p>Calls {@link model.CryptogramModel#setReplacement(char encryptedChar,
 	 * char replacementChar)} method to possibly add or update the user's
-	 * decrypted ArrayMap.</p>
+	 * decrypted ArrayMap. Method assumes the proper checks have been done:
+	 * is single alphabetical letter and replacementLetter is not already in
+	 * use.</p>
 	 * 
 	 * @param letterToReplace A char that is the encrypted letter the user wants
 	 * to decrypt.
 	 * @param replacementLetter A char that the user thinks is the decrypted
 	 * letter.
-	 * 
-	 * @return A boolean, true that the replacement occurred, false that it did
-	 * not.
 	 */
-	public boolean makeReplacement(char letterToReplace, 
-													char replacementLetter) { 
+	public void makeReplacement(char letterToReplace, char replacementLetter) { 
+		
+		// Last check to make sure the letters are capitalized for replacement
+		char toReplaceCap = 
+						String.valueOf(letterToReplace).toUpperCase().charAt(0);
+		
+		char replacementLetterCap = 
+					String.valueOf(replacementLetter).toUpperCase().charAt(0);
 		
 		// Add to or update the decrypted ArrayMap for the User Guess
-		return this.cryptoModelObj.setReplacement(letterToReplace, 
-															replacementLetter);
+		this.cryptoModelObj.setReplacement(toReplaceCap, replacementLetterCap);
 	}
 	
 	/**
@@ -119,13 +123,11 @@ public class CryptogramController {
 	// -- Commands -- 
 	
 	/**
-	 * Executes the replace command using 
-	 * {@link #makeReplacement(char letterToReplace, char replacementLetter)}
-	 * method.
+	 * Executes the replace command using the
+	 * {@link model.CryptogramModel#setReplacement()} method.
 	 * 
 	 * <p>Convert's the parameters from Strings into char's to then be passed to
-	 * {@link #makeReplacement(char letterToReplace, char replacementLetter)}
-	 * method.</p>
+	 * {@link model.CryptogramModel#setReplacement()} method.</p>
 	 * 
 	 * @param letterToReplace String that the user wants to decrypt.
 	 * @param replacementLetter String that the user's guess to decrypt.
@@ -136,12 +138,11 @@ public class CryptogramController {
 	public boolean replaceCommand(String letterToReplace, 
 													String replacementLetter) {
 		
-		// Change the Strings into char's
-		char letterReplaceChar = letterToReplace.charAt(0);
-		char replacementLetterChar = replacementLetter.charAt(0);
+		// Change the Strings into capital char's
+		char letterReplaceChar = letterToReplace.toUpperCase().charAt(0);
+		char replacementLetterChar = replacementLetter.toUpperCase().charAt(0);
 		
-		if (!allowedToUse(replacementLetterChar)) {
-			System.out.println("Not allowed to use!");
+		if (!this.allowedToUse(replacementLetterChar)) {
 			return false;
 		}
 		

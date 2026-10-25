@@ -115,7 +115,7 @@ public class CryptogramGUIView extends Application implements Observer {
 		this.fillGameBoard(encrypQuote, gameGrid);
 		
 		// Add the gird pane to the borderLayout (left)
-		borderLayout.setLeft(gameGrid);
+		borderLayout.setCenter(gameGrid);
 		
 		// Create the right panel
 		VBox rightPanel = createRightPanel();
@@ -477,11 +477,10 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * Processes the encrypted String and user guess for the event when a key
 	 * is pressed for a text field.
 	 * 
-	 * <p>Method first checks if the user guess is a BACKSPACE or a DELETE. If
-	 * so then replacement is made to delete the character. 
-	 * {@link #inputValidation()} checks to make sure that the encrypted String
-	 * and the user guess is a single alphabetical character and the encrypted
-	 * String is an option to decrypt. After all the checking the method does
+	 * <p>{@link #inputValidation()} checks to make sure that the encrypted
+	 * String and the user guess is a single alphabetical character and the
+	 * encryptedString is an option to decrypt if not then that encrypted letter
+	 * answer is replaced with a blank. After all the checking the method does
 	 * make replacement but if the user's guess if already in use then the
 	 * {@link createPopUP()} method is called to let the user know meaning no
 	 * replacement occured. Replacement is made by calling
@@ -493,28 +492,30 @@ public class CryptogramGUIView extends Application implements Observer {
 	 */
 	private void processKeyPress(String encrypStr, String userGuess) {
 		
-		// Check if userGuess if BACKSPACE or DELETE
-		if (userGuess.equals("\b") || userGuess.charAt(0) == 127) {
-			this.cryptoControl.makeReplacement(encrypStr.charAt(0), '_');
-		}
+		// Capitalize both inputs
+		String encrypStrCap = encrypStr.toUpperCase();
+		String userGuessCap = userGuess.toUpperCase();
 		
 		// Validate input, single alphabetical character and encryp is option
-		if (!inputValidation(encrypStr, userGuess)) {
+		if (!inputValidation(encrypStrCap, userGuessCap)) {
+			
+			// If not valid input turn off all characters for that encryp letter
+			this.cryptoControl.makeReplacement(encrypStrCap.charAt(0), '_');
 			return;
 		}
 		
 		// Make the replacement
 		boolean didReplace = this.cryptoControl.replaceCommand(
-														encrypStr, userGuess);
+				encrypStrCap, userGuessCap);
 		
 		// Create the pop up message when user guess is already in use
 		if (!didReplace) {
 			Alert notOptionAlert =  createPopUp(AlertType.INFORMATION, 
 									"CAN NOT MAKE REPLACEMENT",
-									"'" + userGuess + "' is already in use.");
+								"'" + userGuessCap + "' is already in use.");
 			
 			// Set replacement to be default
-			this.cryptoControl.makeReplacement(encrypStr.charAt(0), '_');
+			this.cryptoControl.makeReplacement(encrypStrCap.charAt(0), '_');
 			notOptionAlert.showAndWait(); // show and wait for user
 		}
 	}
