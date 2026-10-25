@@ -14,12 +14,14 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -126,8 +128,13 @@ public class CryptogramGUIView extends Application implements Observer {
 		// Create the hint button
 		Button hintButton = createHintButton();
 		
+		// Create the frequency letters tab
+		HBox freqTab = createFreqColumns();
+		
 		// Get container internal list and add the two components
-		rightPanel.getChildren().addAll(newPuzzButton, hintButton);
+		rightPanel.getChildren().addAll(newPuzzButton, hintButton, freqTab);
+		
+		
 		
 		return rightPanel;
 	}
@@ -193,6 +200,38 @@ public class CryptogramGUIView extends Application implements Observer {
 			
 		});
 		return hintButton;
+	}
+	
+	private HBox createFreqColumns() {
+		
+		HBox freqTab = new HBox();
+		
+		VBox freqCol1 = createOneFreqColumn(0, 13);
+		VBox freqCol2 = createOneFreqColumn(13, 26);
+		
+		
+		freqTab.getChildren().addAll(freqCol1, freqCol2);
+		
+		return freqTab;
+	}
+	
+	private VBox createOneFreqColumn(int start, int stop) {
+		
+		String alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		Map<Character, Integer> freqHMap = this.cryptoControl.retrieveEncrypFreq();
+		VBox freqCol = new VBox();
+		
+		for (int i = start; i < stop; ++i) {
+			
+			char currAlphaChar = alpha.charAt(i);
+			
+			String msg = currAlphaChar + " " + freqHMap.get(currAlphaChar);
+			
+			Label pairLabel = new Label(msg);
+			
+			freqCol.getChildren().add(pairLabel);
+		}
+		return freqCol;
 	}
 	
 	
