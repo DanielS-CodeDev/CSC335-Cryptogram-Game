@@ -175,11 +175,13 @@ class CryptogramTests {
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
+		CryptogramController testCryptoControl = new 
+				CryptogramController(testCryptoModel);
 
-		testCryptoModel.setReplacement('P', 'A');
+		testCryptoControl.replaceCommand("P", "A");
 		
 		// A is already in use
-		assertFalse(testCryptoModel.setReplacement('M', 'A'));
+		assertFalse(testCryptoControl.replaceCommand("M", "A"));
 	}
 	
 	/**
@@ -769,41 +771,17 @@ class CryptogramTests {
 		assertEquals(expectedOutput,
 								testCryptoControl.performLineWrap(testStr, 5));
 	}
-	
-	/**
-	 * Test Case 10: Runs the 
-	 * {@link CryptogramController#hideDefaultValues()} method on a String and
-	 * the output should replace all '_' with ' '.
-	 */
-	@Test
-	@Order(31)
-	void test10() {
-		CryptogramModel testCryptoModel = null;
-		try {
-			testCryptoModel = new CryptogramModel(3352, "quotes.txt");
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
-		CryptogramController testCryptoControl = new 
-										CryptogramController(testCryptoModel);
-		
-		String testInputStr = "This_is_a_test_String";
-		String expectedStr = "This is a test String";
-		
-		assertEquals(expectedStr, 
-							testCryptoControl.hideDefaultValues(testInputStr));
-	}
 
 	/**
-	 * Test Case 11: Runs the exit command.
+	 * Test Case 10: Runs the exit command.
 	 * 
 	 * <p>It may seem that this test case fails but it does not since the
 	 * program uses {@code System.exit(0)} it kills the program so the test
 	 * cases end as well.</p>
 	 */
 	@Test
-	@Order(31)
-	void test11() {
+	@Order(30)
+	void test10() {
 		CryptogramModel testCryptoModel = null;
 		try {
 			testCryptoModel = new CryptogramModel(3352, "quotes.txt");

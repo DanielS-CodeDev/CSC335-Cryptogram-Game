@@ -10,13 +10,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.control.Label;
-
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.TextAlignment;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -43,7 +40,9 @@ public class CryptogramGUIView extends Application implements Observer {
 	private CryptogramController cryptoControl;
 	
 	/**
-	 * 
+	 * A HashMap: Key is a Character and the value is an ArrayList of
+	 * TextField objects that all share the same encrypted letter label below
+	 * them.
 	 */
 	HashMap<Character, ArrayList<TextField>> textfieldHMap;
 	
@@ -83,46 +82,64 @@ public class CryptogramGUIView extends Application implements Observer {
 		
 		// Add the gird pane to the borderLayout
 		borderLayout.setLeft(gameGrid);
-		
-		
+	
 		programStage.setScene(scene);
 		programStage.show();
 		
 	}
 	
+	/**
+	 * Receives update from Observable {@link CryptogramModel} when a encrypted
+	 * string and a user guess has been put in.
+	 * 
+	 * <p>First checks to make sure that arg is not null and that it is a List
+	 * of Characters before casting. If either of those two cases are true
+	 * then a warning pop message is sent. If arg is a List of Characters, the
+	 * method replaces all encrypted character text fields with the user
+	 * input character. The encrypted character is index 0 and user input
+	 * character is index 1 of the List of Characters.</p>
+	 * 
+	 * @param o A Observable object which is {@link CryptogramModel}.
+	 * @param arg A Object that is tested to see if it is a List of Characters.
+	 */
 	@SuppressWarnings("unchecked")
 	@Override
 	public void update(Observable o, Object arg) {
 		
 		// Check to see if arg is a List of Characters
-		if (!checkUpdateType(arg)) {
-			System.out.println("ERROR"); // Make it a popup
+		if ((arg == null) || (!checkUpdateType(arg))) {
+			// Create the pop up message
+			Alert improperInputPopUp =  createPopUp(AlertType.ERROR, 
+									"RECEIVED INCORRECT INPUT FROM OBSERVABLE",
+									"Received improper data for replacement. "
+									+ "GUI can not update. Restart Game.");
+			improperInputPopUp.showAndWait(); // show and wait for user
 		}
 		
+		// Cast arg to a List of Characters
 		List<Character> argList = (List<Character>) arg;
 		
 		Character encrypChar = argList.get(0);
 		Character userChar = argList.get(1);
 		
-		ArrayList<TextField> txtfieldList = this.textfieldHMap.get(encrypChar);
-		
-		for (int i = 0; i < txtfieldList.size(); ++i) {
-			
-			TextField currTxtField = txtfieldList.get(i);
-			currTxtField.setText(String.valueOf(userChar));
-
-			
+		// If the userChar is default with '_' switch it to ' '
+		if (userChar == '_') {
+			userChar = ' ';
 		}
 		
+		// Get the ArrayList of text fields for the encrypted character
+		ArrayList<TextField> txtfieldList = this.textfieldHMap.get(encrypChar);
 		
-		
-		
-		
-		
+		// Loop and get each Text field and set the text to the userChar
+		for (int i = 0; i < txtfieldList.size(); ++i) {
+			TextField currTxtField = txtfieldList.get(i);
+			currTxtField.setText(String.valueOf(userChar));
+		}
 	}
 	
 	/**
-	 * Checks that arg that is passed from observable is a List of characters.
+	 * Checks that arg that is passed from observable is a List of characters
+	 * that is length 2.
 	 * 
 	 * <p>Method is used in {@link #update()}.</p>
 	 * 
@@ -139,6 +156,10 @@ public class CryptogramGUIView extends Application implements Observer {
 		
 		// Cast it to a list but of unknown element type
 		List<?> argList = (List<?>) arg;
+		
+		if (argList.size() != 2) {
+			return false;
+		}
 		
 		// Loop over to make sure that each element runtime type is a character
 		for (Object element : argList) {	
@@ -168,15 +189,31 @@ public class CryptogramGUIView extends Application implements Observer {
 		
 		catch(FileNotFoundException e) {
 			
-			// Create error pop up and configure it's text
-			Alert fnfAlert = new Alert(AlertType.ERROR);
-			fnfAlert.setTitle("ERROR: File Not Found");
-			fnfAlert.setContentText("'" + filename + "' does not exist.");
+			// Create the pop up message
+			Alert fnfAlert =  createPopUp(AlertType.ERROR, 
+									"ERROR: File Not Found",
+							"'" + filename + "' does not exist.");
 			
 			fnfAlert.showAndWait(); // show and wait for user
 			return false;
 		}
 		return true;
+	}
+	
+	/**
+	 * Creates an Alert object setting the type, title and message.
+	 * 
+	 * @param type A AlertType enum for the type of Alert object.
+	 * @param title A String, title of the Alert object.
+	 * @param msg A String, the content message of the Alert object.
+	 * @return An Alert object with all 3 parameters setting in place.
+	 */
+	private Alert createPopUp(AlertType type, String title, String msg) {
+		
+		Alert popUp = new Alert(type);
+		popUp.setTitle(title); // Set the title top of window
+		popUp.setContentText(msg); // Set message
+		return popUp;
 	}
 	
 	/**
@@ -317,9 +354,9 @@ public class CryptogramGUIView extends Application implements Observer {
 			// Set what the textbox does on an key press
 			textBox.setOnKeyTyped((event) -> {
 				
-				String inputChar = event.getCharacter();
-				textBox.setText(""); // Set text to ""
-				this.processKeyPress(currChar, inputChar);
+				String inputChar = event.getCharacter(); // get char
+				textBox.setText(""); // Set text to "" before validation
+				this.processKeyPress(String.valueOf(currChar), inputChar);
 				});
 		}
 		
@@ -332,39 +369,84 @@ public class CryptogramGUIView extends Application implements Observer {
 		return textBox;
 	}
 	
-	// Allow us to intercept the input before it gets processed by default
-	// by default it is a single character
-	private void processKeyPress(char encrypChar, String userGuess) {
+	/**
+	 * Processes the encrypted String and user guess for the event when a key
+	 * is pressed for a text field.
+	 * 
+	 * <p>Method first checks if the user guess is a BACKSPACE or a DELETE. If
+	 * so then replacement is made to delete the character. 
+	 * {@link #inputValidation()} checks to make sure that the encrypted String
+	 * and the user guess is a single alphabetical character and the encrypted
+	 * String is an option to decrypt. After all the checking the method does
+	 * make replacement but if the user's guess if already in use then the
+	 * {@link createPopUP()} method is called to let the user know meaning no
+	 * replacement occured. Replacement is made by calling
+	 * {@link controller.CryptogramController#replaceCommand()}.</p>
+	 * 
+	 * @param encrypStr A String that is encrypted
+	 * @param userGuess A String that is the user's guess at decrypting the
+	 * encrypted String.
+	 */
+	private void processKeyPress(String encrypStr, String userGuess) {
 		
-		System.out.println(userGuess);
-		String encryStr = String.valueOf(encrypChar);
-		
-		// Make sure input is a single character
-		if (!this.cryptoControl.isSingleChar(encryStr, userGuess)) {
-			return;
-		}	
-			
-		// Make the user guess a character
-		char userGuessChar = userGuess.charAt(0);
-			
-		// Make sure that input is a letter
-		if (!this.cryptoControl.isLetter(encrypChar, userGuessChar)) {
-			return;	
+		// Check if userGuess if BACKSPACE or DELETE
+		if (userGuess.equals("\b") || userGuess.charAt(0) == 127) {
+			this.cryptoControl.makeReplacement(encrypStr.charAt(0), '_');
 		}
 		
-		// Make sure the encryptedStr is an option
-		if (!this.cryptoControl.isReplacementOption(encryStr)) {
+		// Validate input, single alphabetical character and encryp is option
+		if (!inputValidation(encrypStr, userGuess)) {
 			return;
 		}
 		
 		// Make the replacement
 		boolean didReplace = this.cryptoControl.replaceCommand(
-														encryStr, userGuess);
+														encrypStr, userGuess);
 		
+		// Create the pop up message when user guess is already in use
 		if (!didReplace) {
-			System.out.println("'" + userGuess + "' is already in use."); // Change this to a popup
-			return;
+			Alert notOptionAlert =  createPopUp(AlertType.INFORMATION, 
+									"CAN NOT MAKE REPLACEMENT",
+									"'" + userGuess + "' is already in use.");
+			
+			notOptionAlert.showAndWait(); // show and wait for user
 		}
+	}
+	
+	/**
+	 * Validates input for the game board by checking if the input is a single
+	 * character, a letter and if the encrypted string is an option to
+	 * decrypted.
+	 * 
+	 * <p>Method is called within the {@link #processKeyPress()} method.</p>
+	 * 
+	 * @param encrypStr A String that is encrypted.
+	 * @param userGuess A String that is the user's guess at decrypting the
+	 * encrypted String.
+	 * @return A boolean, true if both Strings pass validation, false otherwise.
+	 */
+	private boolean inputValidation(String encrypStr, String userGuess) {
+		
+		// Make sure input is a single character
+		if (!this.cryptoControl.isSingleChar(encrypStr, userGuess)) {
+			return false;
+		}	
+		
+		// Get encrypted and user as single characters
+		char encryChar = encrypStr.charAt(0);
+		char userChar = userGuess.charAt(0);
+			
+		// Make sure that input is a letter
+		if (!this.cryptoControl.isLetter(encryChar, userChar)) {
+			return false;	
+		}
+		
+		// Make sure the encryptedStr is an option to decrypt
+		if (!this.cryptoControl.isReplacementOption(encrypStr)) {
+			return false;
+		}
+		
+		return true;
 	}
 	
 

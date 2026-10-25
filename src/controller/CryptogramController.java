@@ -46,7 +46,8 @@ public class CryptogramController {
 	}
 	
 	/**
-	 * Performs the player decryption.
+	 * Performs the player decryption without checking if the replacementLetter
+	 * is already in use.
 	 * 
 	 * Calls the {@link model.CryptogramModel#setReplacement(char encryptedChar,
 	 * char replacementChar)} method to possibly add or update the user's
@@ -94,6 +95,25 @@ public class CryptogramController {
 		return this.cryptoModelObj.getDecryptedString();
 	}
 	
+	/**
+	 * Checks to see if input is currently in use somewhere else in the user's
+	 * progress.
+	 * 
+	 * @param input A character that is checked against the user's progress.
+	 * @return A boolean, true if the input character is not in use so the input
+	 * is allowed to be used. False if the input is currently in use so the
+	 * input is not allowed to be used.
+	 */
+	private boolean allowedToUse(char input) {
+		
+		String inputStr = String.valueOf(input);
+		
+		if (this.getUsersProgress().contains(inputStr)) {
+			return false;
+		}
+		return true;
+	}
+	
 	
 	// -- Commands -- 
 	
@@ -120,8 +140,13 @@ public class CryptogramController {
 		char letterReplaceChar = letterToReplace.charAt(0);
 		char replacementLetterChar = replacementLetter.charAt(0);
 		
+		if (!allowedToUse(replacementLetterChar)) {
+			return false;
+		}
+		
 		// Return bool if makeReplacement was successful or not
-		return this.makeReplacement(letterReplaceChar, replacementLetterChar);
+		return this.cryptoModelObj.setReplacement(letterReplaceChar, 
+												replacementLetterChar);
 	}
 	
 	/**
@@ -216,7 +241,7 @@ public class CryptogramController {
 	 * {@link #makeReplacement(char letterToReplace, char replacementLetter)}
 	 * method.
 	 * 
-	 * @return A character, ' ' when the replacement was successful and a non
+	 * @return A character, ' ' when the replacement was successful and a non    // clean up here
 	 * ' ' character when replacement was not successful. The non space
 	 * character is returned for when the character is misused as input.
 	 */
@@ -224,12 +249,17 @@ public class CryptogramController {
 		
 		// Get the pair: [encrypted, true] characters
 		Character[] pair = this.cryptoModelObj.getHintPair();
+		
+		if (!allowedToUse(pair[1])) {
+			return pair[1];
+		}
+		
 		boolean isReplace = this.makeReplacement(pair[0], pair[1]);
 		
-		if (isReplace) {
+		//if (isReplace) {
 			return ' '; // means the the replacement was successful
-		}
-		return pair[1]; // means that pair[1] the replacementChar is used wrong
+		//}
+		//return pair[1]; // means that pair[1] the replacementChar is used wrong
 	}
 
 	
@@ -248,17 +278,5 @@ public class CryptogramController {
 	 */
 	public ArrayList<String> performLineWrap(String text, int wrapMax) {
 		return this.cryptoModelObj.lineWrapper(text, wrapMax);
-	}
-	
-	/**
-	 * Calls the {@link model.CryptogramModel#hideDefaultValues()} method to
-	 * replace all the '_' in the String with ' '.
-	 * 
-	 * @param text A String that includes '_' that will be replaced.
-	 * @return A String which is the same String as the input text but with the
-	 * '_' replaced with ' '.
-	 */
-	public String hideDefaultValues(String text) {
-		return this.cryptoModelObj.hideDefaultValues(text);
 	}
 }

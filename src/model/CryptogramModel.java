@@ -262,11 +262,8 @@ public class CryptogramModel extends Observable{
 	 * 
 	 * Put's in the user's guess for the decryption. 
 	 * 
-	 * <p>If replacementChar parameter is in use in decryptionArrMap as a value
-	 * then a message states so and the method ends. If replacementChar is not
-	 * in use it will put encryptedChar and replacementChar parameter pairs into  // here change
-	 * the ArrayMap. If encryptedChar's value is non-default ('_') the value
-	 * will be changed to replacementChar.</p>
+	 * <p>Does not check if the replacementChar is used anywhere else. So
+	 * the method assumes that replacementChar is not used anywhere else.</p>
 	 * 
 	 * @param encryptedChar The encrypted char, key for the decryptionHMap
 	 * field.
@@ -284,11 +281,6 @@ public class CryptogramModel extends Observable{
 		// Uppercase the Characters
 		charKey = Character.toUpperCase(charKey);
 		charValue = Character.toUpperCase(charValue);
-		
-		// If the value is already in use you can not use it
-		if (this.decryptionArrMap.containsValue(charValue)) {
-			return false;
-		}
 		
 		// Update the users decryption ArrayMap with Capital Characters
 		// Key: encryptedChar, Value: replacementChar
@@ -500,41 +492,6 @@ public class CryptogramModel extends Observable{
 	
 	
 	// -- Wrapping of text Logic --
-	
-	/**
-	 * Creates a presentable decrypted String that replaces the default '_' with
-	 * ' ', helper method.
-	 * 
-	 * <p>Only loops over the String is a '_' is present. If a '_' is not
-	 * present then the String is not changed.</p>
-	 * 
-	 * @param text A String most likely the decrypted String with '_' in it.
-	 * @return A String, without the default '_' replaces with ' '.
-	 */
-	public String hideDefaultValues(String text) {
-		
-		// If '_' is in String replace it, if not do nothing
-		if (text.contains("_")) {
-		
-			String hiddenDefStr = ""; // String without default val '_'
-			
-			for (int i = 0; i < text.length(); i++) {
-				char currChar = text.charAt(i); // Get the character
-				
-				// If '_' make the string have a ' '
-				if (currChar == '_') {
-					hiddenDefStr += " ";
-				}
-				
-				else {
-					hiddenDefStr += currChar;
-				}
-			}
-			return hiddenDefStr; // Return the String changed
-		}
-		
-		return text; // Return the String unchanged
-	}
 	
 	/**
 	 * Splits a String at whitespace, loops through and make sure the

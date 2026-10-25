@@ -98,7 +98,7 @@ public class CryptogramTextView {
 	 * decrypted user progress String that includes text wrapping at the
 	 * 80 character limit.
 	 */
-	private String gameViewStr() {
+	public String gameViewStr() {
 		
 		String gameStr = ""; // String to present progress and encryption
 		
@@ -118,10 +118,45 @@ public class CryptogramTextView {
 			String encrypLine = encrypArrList.get(i);
 			
 			// Add the lines together in a String
-			gameStr += this.cryptoControl.hideDefaultValues(progLine) + "\n";
+			gameStr += this.hideDefaultValues(progLine) + "\n";
 			gameStr += encrypLine + "\n\n";
 		}
 		return gameStr;
+	}
+	
+	/**
+	 * Creates a presentable decrypted String that replaces the default '_' with
+	 * ' ', helper method.
+	 * 
+	 * <p>Only loops over the String is a '_' is present. If a '_' is not
+	 * present then the String is not changed.</p>
+	 * 
+	 * @param text A String most likely the decrypted String with '_' in it.
+	 * @return A String, without the default '_' replaces with ' '.
+	 */
+	private String hideDefaultValues(String text) {
+		
+		// If '_' is in String replace it, if not do nothing
+		if (text.contains("_")) {
+		
+			String hiddenDefStr = ""; // String without default val '_'
+			
+			for (int i = 0; i < text.length(); i++) {
+				char currChar = text.charAt(i); // Get the character
+				
+				// If '_' make the string have a ' '
+				if (currChar == '_') {
+					hiddenDefStr += " ";
+				}
+				
+				else {
+					hiddenDefStr += currChar;
+				}
+			}
+			return hiddenDefStr; // Return the String changed
+		}
+		
+		return text; // Return the String unchanged
 	}
 	
 	/**
