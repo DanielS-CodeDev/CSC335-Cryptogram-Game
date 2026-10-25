@@ -30,35 +30,33 @@ public class Cryptogram {
 	 */
 	public static void main(String[] args) {
 		
-		CryptogramModel cryptoModelObj = null; // predefine model obj
-		
-		try {
-			// Create both Crypto Objects to set up the game
-			cryptoModelObj = new CryptogramModel(0, "quotes.txt");
-		}
-		
-		catch (FileNotFoundException e) {
-			System.out.println("File: 'quotes.txt' is not found.");
-			System.exit(0);
-		}
-		
-		CryptogramController cryptoControlObj = new 
-										CryptogramController(cryptoModelObj);
 		// Read in cmd line argument "-text"
-		if (args[0].equals("-text")) {
+		if ( (args.length > 0) && (args[0].equals("-text")) ) {
+		
+			CryptogramModel cryptoModelObj = null; // predefine model obj
 			
-			// Need to create the text view object here
-			CryptogramTextView cryptoTextViewObj = 
+			try {
+				cryptoModelObj = new CryptogramModel(0, "quotes.txt");
+			}
+			
+			catch (FileNotFoundException e) {
+				System.out.println("File: 'quotes.txt' is not found.");
+				return;
+			}
+			
+			CryptogramController cryptoControlObj = new 
+										CryptogramController(cryptoModelObj);
+			
+			// Create the text view 
+			CryptogramTextView crypTxtViewObj = 
 									new CryptogramTextView(cryptoControlObj);
 			
-			cryptoTextViewObj.gameLoop();
-			return;
+			crypTxtViewObj.gameLoop();
 		}
 		
-		
-		// If cmd was "-window" or if no command entered
-		Application.launch(CryptogramGUIView.class, args);
-		
-		
+		else {
+			// If cmd was "-window" or if no command entered launch the GUI
+			Application.launch(CryptogramGUIView.class, args);
+		}
 	}
 }

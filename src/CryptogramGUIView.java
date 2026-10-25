@@ -1,7 +1,13 @@
-
-
-// Clean up controller hint method
-
+/**
+ * Program file for displaying the game and using user interaction through
+ * A GUI using JavaFx. File uses {@link CryptogramController} to help validate
+ * and run commands and logic for the Cryptogram game. The game has text fields
+ * to make guesses, hint button, encrypted letter frequency tab and a new puzzle
+ * button.
+ * 
+ *  @author Daniel Shapiro
+ *  @version 1.0
+ */
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -30,8 +36,7 @@ import java.util.Observer;
 import model.CryptogramModel;
 import controller.CryptogramController;
 
-
-@SuppressWarnings("deprecation")
+@SuppressWarnings("deprecation") // Suppresses Observer/ Observable warning
 public class CryptogramGUIView extends Application implements Observer {
 	
 	/**
@@ -51,18 +56,40 @@ public class CryptogramGUIView extends Application implements Observer {
 	 */
 	private HashMap<Character, ArrayList<TextField>> textfieldHMap;
 
-	
+	/**
+	 * Creates the scene and sets it and shows the stage.
+	 * 
+	 * <p>Calls the {@link #createScene()} method to create the scene and the
+	 * method then sets it and shows the stage.</p>
+	 */
 	@Override
 	public void start(Stage programStage) {
 		
-		
-		Scene scene = createScene(programStage);
-	
-		programStage.setScene(scene);
-		programStage.show();
+		Scene scene = createScene(programStage); // Create the scene
+		programStage.setScene(scene); // Set scene to stage
+		programStage.show(); // Show stage
 		
 	}
 	
+	/**
+	 * Create's the Scene object for the GUI stage.
+	 * 
+	 * <p>Calls the {@link #createMC()} method to create the 
+	 * {@link CryptogramModel} and {@link CryptogramController}. Next the
+	 * window is created with all the components. Method uses
+	 * {@link #createTextFieldMap()} to create a HashMap of the encrypted
+	 * letters as keys and the value is a list of TextField objects that share
+	 * the same encrypted letter. {@link #fillGameBoard()} and
+	 * {@link #createRightPanel()} are used to create the visuals on the
+	 * window. The top layer is a BorderPane, set left is a GridPane of VBox's
+	 * with TextFields and Labels. Set Right on the BorderPane is a Vbox
+	 * containing there respective components. This method is called in the
+	 * {@link #start()} method and the {@link #createNewPuzzleButton()}
+	 * methods. </p>
+	 * 
+	 * @param programStage A Stage object for the GUI that is setup.
+	 * @return A Scene object with all of the GUI components in it.
+	 */
 	private Scene createScene(Stage programStage) {
 		
 		this.creatMC(); // Create the model and the controller classes
@@ -118,7 +145,6 @@ public class CryptogramGUIView extends Application implements Observer {
 		// Create the controller
 		this.cryptoControl = new CryptogramController(this.cryptoModel);
 	}
-	
 	
 	/**
 	 * Receives update from Observable {@link CryptogramModel} when a encrypted
@@ -329,6 +355,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	}
 	
 	
+	
 	// -- Create the game board --
 	
 	/**
@@ -527,6 +554,7 @@ public class CryptogramGUIView extends Application implements Observer {
 		
 		return true;
 	}
+	
 	
 	
 	// -- Create the Right Panel -- 

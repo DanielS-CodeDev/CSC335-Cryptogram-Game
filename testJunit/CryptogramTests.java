@@ -16,15 +16,14 @@ import model.CryptogramModel;
 import org.junit.jupiter.api.Test;
 import controller.CryptogramController;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.TestMethodOrder;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-
-import org.junit.jupiter.api.TestMethodOrder;
-import org.junit.jupiter.api.MethodOrderer;
-import org.junit.jupiter.api.Order;
 
 // Tells JUnit to order tests using @Order so JUnit doesn't test in random order
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

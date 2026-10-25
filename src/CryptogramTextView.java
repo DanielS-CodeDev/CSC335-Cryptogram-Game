@@ -1,7 +1,8 @@
 /**
  * Program file for displaying the game and using user interaction through
- * the terminal. File uses {@link CryptogramController} to help valid and run
- * commands and logic for the Cryptogram game. 
+ * the terminal. File uses {@link CryptogramController} to help validate and run
+ * commands and logic for the Cryptogram game. The game runs with a set of
+ * commands to play the game Replace, Freq, Hint, Exit and Help.
  * 
  *  @author Daniel Shapiro
  *  @version 3.0
@@ -64,6 +65,10 @@ public class CryptogramTextView {
 		inputScanner.close(); // Close the inputScanner
 		System.out.println("\nYou got it!"); // Game finished message
 	}
+	
+	
+	
+	// -- Input and User Display -- 
 	
 	/**
 	 * Prompts the user to type a command.
@@ -158,6 +163,10 @@ public class CryptogramTextView {
 		
 		return text; // Return the String unchanged
 	}
+	
+	
+	
+	// -- Commands --
 	
 	/**
 	 * Processes the user's typed commands.
@@ -346,6 +355,10 @@ public class CryptogramTextView {
 		}
 		return freqStr;
 	}
+	
+	
+	
+	// -- Replace command -- 
 	
 	/**
 	 * Used to change the alternate replace method way 'X = Y' into the

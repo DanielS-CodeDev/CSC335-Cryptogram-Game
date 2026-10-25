@@ -17,7 +17,7 @@ import java.util.Collections;
 import java.util.Observable;
 import java.util.Random;
 
-@SuppressWarnings("deprecation")
+@SuppressWarnings("deprecation") // Suppresses Observer/ Observable warning
 public class CryptogramModel extends Observable{
 
 	/**
@@ -269,10 +269,8 @@ public class CryptogramModel extends Observable{
 	 * field.
 	 * @param replacementChar The replacement char the user thinks decrypts the
 	 * character.
-	 * @return A boolean, true that the replacement was executed. False that it
-	 * was not executed. 
 	 */
-	public boolean setReplacement(char encryptedChar, char replacementChar) {
+	public void setReplacement(char encryptedChar, char replacementChar) {
 		
 		// Convert the char to Character
 		Character charKey = Character.valueOf(encryptedChar);
@@ -293,8 +291,6 @@ public class CryptogramModel extends Observable{
 		updatedPairs.add(charKey); updatedPairs.add(charValue); 
 		
 		notifyObservers(updatedPairs);
-		
-		return true;
 	}
 	
 	/**
@@ -330,8 +326,8 @@ public class CryptogramModel extends Observable{
 	}
 	
 	
-	// -- Command Logic -- 
 	
+	// -- Command Data Logic -- 
 	
 	/**
 	 * Creates a ArrayMap of all the letters in the alphabet as keys and the
@@ -489,6 +485,7 @@ public class CryptogramModel extends Observable{
 		pair[0] = encrpValNeedChange; pair[1] = trueVal;
 		return pair;
 	}
+	
 	
 	
 	// -- Wrapping of text Logic --

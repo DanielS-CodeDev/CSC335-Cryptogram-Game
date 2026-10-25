@@ -10,7 +10,6 @@
 package controller;
 import java.util.ArrayList;
 import java.util.Map;
-
 import model.CryptogramModel;
 
 public class CryptogramController {
@@ -106,8 +105,9 @@ public class CryptogramController {
 	 */
 	private boolean allowedToUse(char input) {
 		
-		String inputStr = String.valueOf(input);
+		String inputStr = String.valueOf(input); // Convert input to String
 		
+		// See if the input Str is in the user's progress String
 		if (this.getUsersProgress().contains(inputStr)) {
 			return false;
 		}
@@ -115,8 +115,8 @@ public class CryptogramController {
 	}
 	
 	
-	// -- Commands -- 
 	
+	// -- Commands -- 
 	
 	/**
 	 * Executes the replace command using 
@@ -141,12 +141,14 @@ public class CryptogramController {
 		char replacementLetterChar = replacementLetter.charAt(0);
 		
 		if (!allowedToUse(replacementLetterChar)) {
+			System.out.println("Not allowed to use!");
 			return false;
 		}
 		
 		// Return bool if makeReplacement was successful or not
-		return this.cryptoModelObj.setReplacement(letterReplaceChar, 
+		this.cryptoModelObj.setReplacement(letterReplaceChar, 
 												replacementLetterChar);
+		return true;
 	}
 	
 	/**
@@ -241,7 +243,7 @@ public class CryptogramController {
 	 * {@link #makeReplacement(char letterToReplace, char replacementLetter)}
 	 * method.
 	 * 
-	 * @return A character, ' ' when the replacement was successful and a non    // clean up here
+	 * @return A character, ' ' when the replacement was successful and a non
 	 * ' ' character when replacement was not successful. The non space
 	 * character is returned for when the character is misused as input.
 	 */
@@ -250,18 +252,16 @@ public class CryptogramController {
 		// Get the pair: [encrypted, true] characters
 		Character[] pair = this.cryptoModelObj.getHintPair();
 		
+		// Check to see if the true letter is misused somewhere else
 		if (!allowedToUse(pair[1])) {
 			return pair[1];
 		}
 		
-		boolean isReplace = this.makeReplacement(pair[0], pair[1]);
-		
-		//if (isReplace) {
-			return ' '; // means the the replacement was successful
-		//}
-		//return pair[1]; // means that pair[1] the replacementChar is used wrong
+		this.makeReplacement(pair[0], pair[1]); // Make the replacement
+		return ' '; // means the the replacement was successful
 	}
 
+	
 	
 	// -- Wrapping text -- 
 	
