@@ -2,6 +2,7 @@
 
 // Clean up controller hint method
 
+
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
@@ -44,7 +45,8 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * TextField objects that all share the same encrypted letter label below
 	 * them.
 	 */
-	HashMap<Character, ArrayList<TextField>> textfieldHMap;
+	private HashMap<Character, ArrayList<TextField>> textfieldHMap;
+
 	
 	@Override
 	public void start(Stage programStage) {
@@ -118,8 +120,29 @@ public class CryptogramGUIView extends Application implements Observer {
 		VBox rightPanel = new VBox();
 		
 		// Create New Puzzle Button
+		Button newPuzzButton = createNewPuzzleButton();
+	
+		
+		// Create the hint button
+		Button hintButton = createHintButton();
+		
+		// Get container internal list and add the two components
+		rightPanel.getChildren().addAll(newPuzzButton, hintButton);
+		
+		return rightPanel;
+	}
+	
+	/**
+	 * Creates the new puzzle button with the event handler that resets the
+	 * game board by calling {@link #createScene()} when pressed.
+	 * 
+	 * @return A Button object with 'New Puzzle' label and a event handler that
+	 * when the button is pressed it resets the stage.
+	 */
+	private Button createNewPuzzleButton() {
 		Button newPuzzButton = new Button("New Puzzle");
 		
+		// Set the event handler
 		newPuzzButton.setOnAction((event) -> {
 			
 			// Get the scene and stage from the current visible node
@@ -129,11 +152,47 @@ public class CryptogramGUIView extends Application implements Observer {
 			// Create a new scene and set it
 			programStage.setScene(this.createScene(programStage));
 			});
+		return newPuzzButton;
+	}
+	
+	/**
+	 * Creates the hint button with the event handler that calls the
+	 * {@link controller.CryptogramController#hintCommand()} method.
+	 * 
+	 * <p>If the return of {@link controller.CryptogramController#hintCommand()}
+	 * method is not a ' ' character that means the outputed character was
+	 * misused so {@link #createPopUp} is called to state that a letter is
+	 * misused. The hint button can only work if the game is not over, knowing
+	 * through {@link controller.CryptogramController#isGameOver()} method.</p>
+	 * 
+	 * @return A Button object with 'Hint' label and a event handler that when
+	 * the button is pressed it calls the
+	 * {@link controller.CryptogramController#hintCommand()} method and/or
+	 * creates a pop up with {@link #createPopUp} if a input is misused.
+	 */
+	private Button createHintButton() {
+		Button hintButton = new Button("Hint");
 		
-		// Get container internal list and add the two components
-		rightPanel.getChildren().addAll(newPuzzButton);
-		
-		return rightPanel;
+		// Set the event handler
+		hintButton.setOnAction((event) -> {
+			
+			// If the game is over do not all a hint
+			if (this.cryptoControl.isGameOver()) {
+				return;
+			}
+			
+			char inUseChar = this.cryptoControl.hintCommand(); // Call Hint cmd
+			
+			// If not ' ' means char for hint is misused, send pop up
+			if (inUseChar != ' ') {
+				// Create the pop up message
+				Alert improperInputPopUp = createPopUp(AlertType.INFORMATION, 
+							"HINT", "'" + inUseChar + "' is incorrectly used.");
+				improperInputPopUp.showAndWait(); // show and wait for user
+			}
+			
+		});
+		return hintButton;
 	}
 	
 	
@@ -184,6 +243,8 @@ public class CryptogramGUIView extends Application implements Observer {
 			TextField currTxtField = txtfieldList.get(i);
 			currTxtField.setText(String.valueOf(userChar));
 		}
+		
+		checkIfGameWon();
 	}
 	
 	/**
@@ -220,6 +281,27 @@ public class CryptogramGUIView extends Application implements Observer {
 	}
 	
 	/**
+	 * Checks to see if the game is over and if so then the game board is
+	 * locked and a celebration message is sent.
+	 * 
+	 * <p>Uses the {@link controller.CryptogramController#isGameOver()} method
+	 * to check if the game is over. If it is then a pop up is created using
+	 * {@link #createPopUp()} to say that the user won. Also the
+	 * {@link #lockTextFieldMap()} method is called to make sure the user can
+	 * no longer edit the text fields.</p>
+	 */
+	private void checkIfGameWon() {
+		
+		if (this.cryptoControl.isGameOver()) {
+			// Create the pop up message
+			Alert fnfAlert = createPopUp(AlertType.INFORMATION, "Message",
+																"You won!");
+			this.lockTextFieldMap(); // lock the txt fields
+			fnfAlert.showAndWait(); // show and wait for user
+		}
+	}
+	
+	/**
 	 * Tries to create the {@link CryptogramModel} class and if the file does
 	 * not exist a pop up occurs stating the file does not exist.
 	 * 
@@ -239,7 +321,7 @@ public class CryptogramGUIView extends Application implements Observer {
 		catch(FileNotFoundException e) {
 			
 			// Create the pop up message
-			Alert fnfAlert =  createPopUp(AlertType.ERROR, 
+			Alert fnfAlert = createPopUp(AlertType.ERROR, 
 									"ERROR: File Not Found",
 							"'" + filename + "' does not exist.");
 			
@@ -301,6 +383,25 @@ public class CryptogramGUIView extends Application implements Observer {
 			}
 		}
 		return hMap;
+	}
+	
+	/**
+	 * Loops through the textfeldHMap field and locks ever text field on the
+	 * game board.
+	 */
+	private void lockTextFieldMap() {
+		
+		// Loop through and get each txtFieldList
+		for (ArrayList<TextField> txtFieldList : this.textfieldHMap.values()) {
+			
+			// Loop through the individual txtFieldList
+			for (int i = 0; i < txtFieldList.size(); ++i) {
+				
+				// Get the text field and disable it
+				TextField indivTxtField = txtFieldList.get(i);
+				indivTxtField.setDisable(true);
+			}
+		}
 	}
 	
 	/**
