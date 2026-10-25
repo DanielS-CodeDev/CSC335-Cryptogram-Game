@@ -1,6 +1,6 @@
 
 
-
+// Clean up controller hint method
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -49,16 +49,17 @@ public class CryptogramGUIView extends Application implements Observer {
 	@Override
 	public void start(Stage programStage) {
 		
-		// If the file does not exist do not start the program
-		if (!this.createCryptoModel(0, "quotes.txt")) {
-			return;
-		}
 		
-		// Add this instance to cryptogram controller observer list
-		this.cryptoModel.addObserver(this);
+		Scene scene = createScene(programStage);
+	
+		programStage.setScene(scene);
+		programStage.show();
 		
-		// Create the controller
-		this.cryptoControl = new CryptogramController(this.cryptoModel);
+	}
+	
+	private Scene createScene(Stage programStage) {
+		
+		this.creatMC(); // Create the model and the controller classes
 		
 		// -- Create Window --
 		
@@ -80,13 +81,61 @@ public class CryptogramGUIView extends Application implements Observer {
 		// Fill in the grid pane with VBoxs
 		this.fillGameBoard(encrypQuote, gameGrid);
 		
-		// Add the gird pane to the borderLayout
+		// Add the gird pane to the borderLayout (left)
 		borderLayout.setLeft(gameGrid);
-	
-		programStage.setScene(scene);
-		programStage.show();
 		
+		// Create the right panel
+		VBox rightPanel = createRightPanel();
+		
+		// Add the gird pane to the borderLayout (right)
+		borderLayout.setRight(rightPanel);
+				
+		return scene;
+
 	}
+	
+	/**
+	 * Creates the {@link CryptogramController} and the
+	 * {@link CryptogramModel} classes.
+	 */
+	private void creatMC() {
+		// If the file does not exist do not start the program
+		if (!this.createCryptoModel(0, "quotes.txt")) {
+			return;
+		}
+		
+		// Add this instance to cryptogram controller observer list
+		this.cryptoModel.addObserver(this);
+		
+		// Create the controller
+		this.cryptoControl = new CryptogramController(this.cryptoModel);
+	}
+	
+	
+	private VBox createRightPanel() {
+		
+		// Create VBox for right panel
+		VBox rightPanel = new VBox();
+		
+		// Create New Puzzle Button
+		Button newPuzzButton = new Button("New Puzzle");
+		
+		newPuzzButton.setOnAction((event) -> {
+			
+			// Get the scene and stage from the current visible node
+			Scene programScene = (Scene) newPuzzButton.getScene();
+			Stage programStage = (Stage) programScene.getWindow();
+			
+			// Create a new scene and set it
+			programStage.setScene(this.createScene(programStage));
+			});
+		
+		// Get container internal list and add the two components
+		rightPanel.getChildren().addAll(newPuzzButton);
+		
+		return rightPanel;
+	}
+	
 	
 	/**
 	 * Receives update from Observable {@link CryptogramModel} when a encrypted
