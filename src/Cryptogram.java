@@ -23,7 +23,7 @@ public class Cryptogram {
 	 * 
 	 * <p>Creates a {@link model.CryptogramModel} instance and a
 	 * {@link controller.CryptogramController} instance and then calls the 
-	 * {@link #gameLoop(CryptogramController controller)} method.</p>
+	 * {@link controller.CryptogramController#gameLoop()} method.</p>
 	 * 
 	 * @param args A {@code String[]} takes in input from the command line
 	 * arguments.

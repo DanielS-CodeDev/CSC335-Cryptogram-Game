@@ -59,7 +59,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	/**
 	 * Creates the scene and sets it and shows the stage.
 	 * 
-	 * <p>Calls the {@link #createScene()} method to create the scene and the
+	 * <p>Calls the {@link #createScene(Stage)} method to create the scene and the
 	 * method then sets it and shows the stage.</p>
 	 */
 	@Override
@@ -79,12 +79,12 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * window is created with all the components. Method uses
 	 * {@link #createTextFieldMap()} to create a HashMap of the encrypted
 	 * letters as keys and the value is a list of TextField objects that share
-	 * the same encrypted letter. {@link #fillGameBoard()} and
+	 * the same encrypted letter. {@link #fillGameBoard(String, GridPane)} and
 	 * {@link #createRightPanel()} are used to create the visuals on the
 	 * window. The top layer is a BorderPane, set left is a GridPane of VBox's
 	 * with TextFields and Labels. Set Right on the BorderPane is a Vbox
 	 * containing there respective components. This method is called in the
-	 * {@link #start()} method and the {@link #createNewPuzzleButton()}
+	 * {@link #start(Stage)} method and the {@link #createNewPuzzleButton()}
 	 * methods. </p>
 	 * 
 	 * @param programStage A Stage object for the GUI that is setup.
@@ -92,7 +92,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	 */
 	private Scene createScene(Stage programStage) {
 		
-		this.creatMC(); // Create the model and the controller classes
+		this.createMc(); // Create the model and the controller classes
 		
 		// -- Create Window --
 		
@@ -133,7 +133,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * Creates the {@link CryptogramController} and the
 	 * {@link CryptogramModel} classes.
 	 */
-	private void creatMC() {
+	private void createMc() {
 		// If the file does not exist do not start the program
 		if (!this.createCryptoModel(0, "quotes.txt")) {
 			return;
@@ -201,7 +201,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * Checks that arg that is passed from observable is a List of characters
 	 * that is length 2.
 	 * 
-	 * <p>Method is used in {@link #update()}.</p>
+	 * <p>Method is used in {@link #update(Observable, Object)}.</p>
 	 * 
 	 * @param arg Object that is being checked if it is a List of characters.
 	 * @return A boolean, true that arg is a List of characters. False 
@@ -236,9 +236,9 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * 
 	 * <p>Uses the {@link controller.CryptogramController#isGameOver()} method
 	 * to check if the game is over. If it is then a pop up is created using
-	 * {@link #createPopUp()} to say that the user won. Also the
-	 * {@link #lockTextFieldMap()} method is called to make sure the user can
-	 * no longer edit the text fields.</p>
+	 * {@link #createPopUp(AlertType, String, String)} to say that the user won.
+	 * Also the {@link #lockTextFieldMap()} method is called to make sure the
+	 * user can no longer edit the text fields.</p>
 	 */
 	private void checkIfGameWon() {
 		
@@ -302,8 +302,8 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * the value is the corresponding text field that is above the encrypted
 	 * letter.
 	 * 
-	 * @return A HashMap<Character, ArrayList<TextField>> where the key is a 
-	 * Character that is the encrypted letter and the value is a
+	 * @return A {@code HashMap<Character, ArrayList<TextField>>} where the key
+	 * is a  Character that is the encrypted letter and the value is a
 	 * {@code ArrayList<TextField>} that all share the same encrypted letter.
 	 */
 	private HashMap<Character, ArrayList<TextField>> createTextFieldMap() {
@@ -364,7 +364,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * 
 	 * <p>Method gets the line wrap for 30 characters then it loops line by line
 	 * and then character by character to create the VBox. The method calls the
-	 * {@link #createEncrypTextVBox()} method to create the VBox for the
+	 * {@link #createEncrypTextVBox(char)} method to create the VBox for the
 	 * character. Adding to the grid pane you add with column first and then
 	 * row. The column is the character in the line and the row is the specific
 	 * line.</p>
@@ -400,10 +400,10 @@ public class CryptogramGUIView extends Application implements Observer {
 	/**
 	 * Creates the VBox for the gameboard grid with the current character.
 	 * 
-	 * <p>Calls the {@link #createGameBoardTextField()} to create the text field
-	 * and also add it to the textFieldHMap. This method creates the text field
-	 * label vertical pair for one character. This method is called in the
-	 * {@link #fillGameBoard()} method.</p>
+	 * <p>Calls the {@link #createGameBoardTextField(char)} to create the text
+	 * field and also add it to the textFieldHMap. This method creates the text
+	 * field label vertical pair for one character. This method is called in the
+	 * {@link #fillGameBoard(String, GridPane)} method.</p>
 	 * 
 	 * @param currChar A character either a encrypted letter or a special
 	 * character.
@@ -433,7 +433,8 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * 
 	 * <p>If the currChar is not a alphabetical letter then the text field text
 	 * is set to that character and the text field interaction is turned 
-	 * off. Method is used in the {@link #createEncrypTextVBox()} method.</p>
+	 * off. Method is used in the {@link #createEncrypTextVBox(char)}
+	 * method.</p>
 	 * 
 	 * @param currChar A character either a encrypted letter or a special
 	 * character.
@@ -477,14 +478,16 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * Processes the encrypted String and user guess for the event when a key
 	 * is pressed for a text field.
 	 * 
-	 * <p>{@link #inputValidation()} checks to make sure that the encrypted
-	 * String and the user guess is a single alphabetical character and the
-	 * encryptedString is an option to decrypt if not then that encrypted letter
-	 * answer is replaced with a blank. After all the checking the method does
-	 * make replacement but if the user's guess if already in use then the
-	 * {@link createPopUP()} method is called to let the user know meaning no
-	 * replacement occured. Replacement is made by calling
-	 * {@link controller.CryptogramController#replaceCommand()}.</p>
+	 * <p>{@link #inputValidation(String, String)} checks to make sure that the
+	 * encrypted String and the user guess is a single alphabetical character
+	 * and the encryptedString is an option to decrypt if not then that
+	 * encrypted letter answer is replaced with a blank. After all the checking
+	 * the method does make replacement but if the user's guess if already in
+	 * use then the {@link createPopUP(AlertType, String, String)} method is
+	 * called to let the user know meaning no replacement occured. Replacement
+	 * is made by calling
+	 * {@link controller.CryptogramController#replaceCommand(String, String)}.
+	 * </p>
 	 * 
 	 * @param encrypStr A String that is encrypted
 	 * @param userGuess A String that is the user's guess at decrypting the
@@ -525,7 +528,8 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * character, a letter and if the encrypted string is an option to
 	 * decrypted.
 	 * 
-	 * <p>Method is called within the {@link #processKeyPress()} method.</p>
+	 * <p>Method is called within the {@link #processKeyPress(String, String)}
+	 * method.</p>
 	 * 
 	 * @param encrypStr A String that is encrypted.
 	 * @param userGuess A String that is the user's guess at decrypting the
@@ -569,7 +573,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * creates the hint button using {@link #createHintButton()} method. Lastly,
 	 * it creates the freqTab that holds the encrypted letter frequency and
 	 * the check box that toggles on and off the visibility. Both of those
-	 * components are created using the {@link #createFreqCheckBox()} and
+	 * components are created using the {@link #createFreqCheckBox(HBox)} and
 	 * {@link #createFreqColumns()} methods. The freqTab of pairs is set on
 	 * default to have no visibility.</p>
 	 * 
@@ -603,7 +607,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	
 	/**
 	 * Creates the new puzzle button with the event handler that resets the
-	 * game board by calling {@link #createScene()} when pressed.
+	 * game board by calling {@link #createScene(Stage)} when pressed.
 	 * 
 	 * @return A Button object with 'New Puzzle' label and a event handler that
 	 * when the button is pressed it resets the stage.
@@ -695,8 +699,8 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * Creates a HBox that holds two 13 letter pair columns of encrypted letter
 	 * frequency.
 	 * 
-	 * <p>Method calls {@link #createOneFreqColumn()} to create one 13 pair
-	 * of encrypted letter frequency Vbox.</p>
+	 * <p>Method calls {@link #createOneFreqColumn(int, int)} to create one 13
+	 * pair of encrypted letter frequency Vbox.</p>
 	 * 
 	 * @return A HBox that contains two VBoxs with 13 letter pairs of encrypted
 	 * letter frequency.

@@ -91,13 +91,14 @@ public class CryptogramTextView {
 	 * Creates a String containing the encrypted and decrypted quote that has a
 	 * 80 character limit per line (text wrapping).
 	 * 
-	 * <p>Uses the {@link #lineWrapper(String text)} method on both the
-	 * encrypted quote and decrypted user progress Strings to make an
-	 * {@code ArrayList<String>} that each element is a line with 80 characters
-	 * max. Then the method loops and makes a String with the user progress on
-	 * top and the encrypted quote on the bottom. Since the user progress
-	 * default value is a '_' the {@link hidDefaultValue(String text)} method
-	 * is called to make the user progress String more presentable.</p>
+	 * <p>Uses the
+	 * {@link controller.CryptogramController#lineWrapper(text)} method
+	 * on both the encrypted quote and decrypted user progress Strings to make
+	 * an {@code ArrayList<String>} that each element is a line with 80
+	 * characters max. Then the method loops and makes a String with the user
+	 * progress on top and the encrypted quote on the bottom. Since the user
+	 * progress default value is a '_' the {@link #hideDefaultValue(text)}
+	 * method is called to make the user progress String more presentable.</p>
 	 * 
 	 * @return A String that includes the encrypted quote on top of the
 	 * decrypted user progress String that includes text wrapping at the
@@ -231,10 +232,10 @@ public class CryptogramTextView {
 	
 	/**
 	 * Calls the hint commands 
-	 * {@link  controller.CryptogramController#getHintPair()} and displays a
+	 * {@link  controller.CryptogramController#hintCommand()} and displays a
 	 * message if the hint could not go through.
 	 * 
-	 * <p>{@link  controller.CryptogramController#getHintPair()} returns a char
+	 * <p>{@link  controller.CryptogramController#hintCommand()} returns a char
 	 * and if the char is not a ' ' that means that the char was incorrectly
 	 * used somewhere else in the code. So a message needs to be printed. If ' '
 	 * was returned then the hint went through and updated a value or filled in
@@ -302,8 +303,8 @@ public class CryptogramTextView {
 	 * <p>Calls the 
 	 * {@link controller.CryptogramController#retrieveEncrypFreq()} method to
 	 * retrieve the Mapping of Characters to Integers. Next the method calls
-	 * the {@link #getEncryptedFreqStr()} to format the String with 7 pairs
-	 * on each line which then this method can print it.</p>
+	 * the {@link #getEncryptedFreqStr(Map<Character, Integer>)} to format the
+	 * String with 7 pairs on each line which then this method can print it.</p>
 	 */
 	private void processFreqCommand() {
 		// Get the Freq map
@@ -452,9 +453,10 @@ public class CryptogramTextView {
 	 * alphabetical letter.
 	 * 
 	 * <p>Method assumes that the {@code String[]} has at least one element in
-	 * it. Methods calls {@link CryptogramController#isSingleChar()} and
-	 * {@link CryptogramController#isLetter()} to check the input. Method does
-	 * print the corresponding error messages.</p>
+	 * it. Methods calls
+	 * {@link CryptogramController#isSingleChar(String, String)} and
+	 * {@link CryptogramController#isLetter(char, char)} to check the input.
+	 * Method does print the corresponding error messages.</p>
 	 * 
 	 * @param input A {@codeString[]} that holds both replace command inputs.
 	 * @return A boolean. True if input is valid. False if input is not valid.

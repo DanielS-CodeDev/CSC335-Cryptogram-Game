@@ -124,10 +124,10 @@ public class CryptogramController {
 	
 	/**
 	 * Executes the replace command using the
-	 * {@link model.CryptogramModel#setReplacement()} method.
+	 * {@link model.CryptogramModel#setReplacement(char, char)} method.
 	 * 
 	 * <p>Convert's the parameters from Strings into char's to then be passed to
-	 * {@link model.CryptogramModel#setReplacement()} method.</p>
+	 * {@link model.CryptogramModel#setReplacement(char, char)} method.</p>
 	 * 
 	 * @param letterToReplace String that the user wants to decrypt.
 	 * @param replacementLetter String that the user's guess to decrypt.
@@ -267,9 +267,9 @@ public class CryptogramController {
 	// -- Wrapping text -- 
 	
 	/**
-	 * Calls the {@link model.CryptogramModel#lineWrapper()} method to have the
-	 * inputed text is wrapped to the nearest word at a max of wrapMax 
-	 * characters.
+	 * Calls the {@link model.CryptogramModel#lineWrapper(String, int)} method
+	 * to have the inputed text is wrapped to the nearest word at a max of
+	 * wrapMax characters.
 	 * 
 	 * @param text A String that will manipulated to make it wrap
 	 * @param wrapMax An integer that holds the max length of characters for a
