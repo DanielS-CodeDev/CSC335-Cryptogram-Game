@@ -264,7 +264,7 @@ public class CryptogramModel extends Observable{
 	 * 
 	 * <p>If replacementChar parameter is in use in decryptionArrMap as a value
 	 * then a message states so and the method ends. If replacementChar is not
-	 * in use it will put encryptedChar and replacementChar parameter pairs into
+	 * in use it will put encryptedChar and replacementChar parameter pairs into  // here change
 	 * the ArrayMap. If encryptedChar's value is non-default ('_') the value
 	 * will be changed to replacementChar.</p>
 	 * 
@@ -296,8 +296,11 @@ public class CryptogramModel extends Observable{
 		
 		setChanged(); // mark that the state change has occurred
 		
-		// notify the observers looking at model by passing users updated Map
-		notifyObservers(this.decryptionArrMap);
+		// notify the observers looking at model by passing users update pair
+		ArrayList<Character> updatedPairs = new ArrayList<>();
+		updatedPairs.add(charKey); updatedPairs.add(charValue); 
+		
+		notifyObservers(updatedPairs);
 		
 		return true;
 	}

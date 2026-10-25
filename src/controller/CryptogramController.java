@@ -125,20 +125,24 @@ public class CryptogramController {
 	}
 	
 	/**
-	 * Checks if input {@code String[]} contains Strings that are length 1.
+	 * Checks if the encrypted letter and user guess are both single characters.
 	 * 
 	 * <p>Is used to check the replacement command input.</p>
 	 * 
-	 * @param input A {@code String[]} that holds Strings that will be checked.
-	 * @return A boolean. True if every String in {@code String[]} is length 1.
-	 * False if at least one String is not length 1.
+	 * @param encrypLetter A String which is the encrypted letter.
+	 * @param userGuess A String which is the user's guess at decryption.
+	 * @return A boolean. True if both inputs are length 1. False if at least
+	 * one input is not length 1.
 	 */
-	public boolean isSingleChar(String[] input) {
+	public boolean isSingleChar(String encrypLetter, String userGuess) {
+		
+		String[] inputArr = new String[2];
+		inputArr[0] = encrypLetter; inputArr[1] = userGuess;
 		
 		// Loop through the String[]
-		for (int i = 0; i < input.length; i++) {
+		for (int i = 0; i < inputArr.length; i++) {
 		
-			if (input[i].length() != 1) {
+			if (inputArr[i].length() != 1) {
 				return false; // At least one input is not length 1
 			}
 		}
@@ -150,16 +154,20 @@ public class CryptogramController {
 	 * 
 	 * <p>Is used to check the replacement command input.</p>
 	 * 
-	 * @param input A {@code char[]} that holds characters used as input.
+	 * @param encrypChar A character which is the encrypted letter.
+	 * @param userGuessChar A character which is the user's guess at decryption.
 	 * @return A boolean, true if the characters in input are alphabetical
 	 * letters. False if at least one of then is not an alphabetical letter.
 	 */
-	public boolean isLetter(char[] input) {
+	public boolean isLetter(char encrypChar, char userGuessChar) {
+		
+		char[] inputArr = new char[2];
+		inputArr[0] = encrypChar; inputArr[1] = userGuessChar;
 		
 		// Loops through input char by char
-		for (int i = 0; i < input.length; i++) {
+		for (int i = 0; i < inputArr.length; i++) {
 			
-			if (!(Character.isAlphabetic(input[i]))) {
+			if (!(Character.isAlphabetic(inputArr[i]))) {
 				return false; // Character is not a letter
 			}
 		}

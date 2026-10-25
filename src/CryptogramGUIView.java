@@ -10,6 +10,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.control.Label;
 
 import javafx.scene.layout.BorderPane;
@@ -20,12 +21,16 @@ import javafx.scene.text.TextAlignment;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Observable;
+import java.util.Observer;
 
 import model.CryptogramModel;
 import controller.CryptogramController;
 
 
-public class CryptogramGUIView extends Application {
+@SuppressWarnings("deprecation")
+public class CryptogramGUIView extends Application implements Observer {
 	
 	/**
 	 * A CryptogramModel instance.
@@ -37,6 +42,11 @@ public class CryptogramGUIView extends Application {
 	 */
 	private CryptogramController cryptoControl;
 	
+	/**
+	 * 
+	 */
+	HashMap<Character, ArrayList<TextField>> textfieldHMap;
+	
 	@Override
 	public void start(Stage programStage) {
 		
@@ -44,6 +54,9 @@ public class CryptogramGUIView extends Application {
 		if (!this.createCryptoModel(0, "quotes.txt")) {
 			return;
 		}
+		
+		// Add this instance to cryptogram controller observer list
+		this.cryptoModel.addObserver(this);
 		
 		// Create the controller
 		this.cryptoControl = new CryptogramController(this.cryptoModel);
@@ -60,14 +73,13 @@ public class CryptogramGUIView extends Application {
 		GridPane gameGrid = new GridPane(); 
 		
 		// Create the HashMap to store like text fields with same encry letter
-		HashMap<Character, ArrayList<TextField>> textfieldHMap = 
-													this.createTextFieldMap();
+		this.textfieldHMap = this.createTextFieldMap();
 		
 		// Get the encrypted quote
 		String encrypQuote = this.cryptoControl.getEncryptedQuote();
 
 		// Fill in the grid pane with VBoxs
-		fillGameBoard(encrypQuote, gameGrid, textfieldHMap);
+		this.fillGameBoard(encrypQuote, gameGrid);
 		
 		// Add the gird pane to the borderLayout
 		borderLayout.setLeft(gameGrid);
@@ -76,6 +88,65 @@ public class CryptogramGUIView extends Application {
 		programStage.setScene(scene);
 		programStage.show();
 		
+	}
+	
+	@SuppressWarnings("unchecked")
+	@Override
+	public void update(Observable o, Object arg) {
+		
+		// Check to see if arg is a List of Characters
+		if (!checkUpdateType(arg)) {
+			System.out.println("ERROR"); // Make it a popup
+		}
+		
+		List<Character> argList = (List<Character>) arg;
+		
+		Character encrypChar = argList.get(0);
+		Character userChar = argList.get(1);
+		
+		ArrayList<TextField> txtfieldList = this.textfieldHMap.get(encrypChar);
+		
+		for (int i = 0; i < txtfieldList.size(); ++i) {
+			
+			TextField currTxtField = txtfieldList.get(i);
+			currTxtField.setText(String.valueOf(userChar));
+
+			
+		}
+		
+		
+		
+		
+		
+		
+	}
+	
+	/**
+	 * Checks that arg that is passed from observable is a List of characters.
+	 * 
+	 * <p>Method is used in {@link #update()}.</p>
+	 * 
+	 * @param arg Object that is being checked if it is a List of characters.
+	 * @return A boolean, true that arg is a List of characters. False 
+	 * otherwise.
+	 */
+	private boolean checkUpdateType(Object arg) {
+		
+		// Make sure that arg is an instanceof list
+		if (!(arg instanceof List)) {
+			return false;
+		}	
+		
+		// Cast it to a list but of unknown element type
+		List<?> argList = (List<?>) arg;
+		
+		// Loop over to make sure that each element runtime type is a character
+		for (Object element : argList) {	
+			if (!(element instanceof Character)) {
+				return false;
+			}
+		}
+		return true;
 	}
 	
 	/**
@@ -159,12 +230,8 @@ public class CryptogramGUIView extends Application {
 	 * 
 	 * @param encrypQuote A String that holds a quote that is encrypted.
 	 * @param grameGrid A GridPane that is being add to with VBoxs.
-	 * @param textFieldHMap A {@code HashMap<Character, ArrayList<TextField>>}
-	 * that holds the keys as encrypted letters and the value is a list of all
-	 * the text field objects that share the same encrypted letter. 
 	 */
-	private void fillGameBoard(String encrypQuote, GridPane gameGrid, 
-		HashMap<Character, ArrayList<TextField>> textFieldHMap) {
+	private void fillGameBoard(String encrypQuote, GridPane gameGrid) {
 		
 		// Each line is at a max of 30 characters
 		ArrayList<String> encrypQuoteWrapList = 
@@ -181,7 +248,7 @@ public class CryptogramGUIView extends Application {
 				char currChar = currLine.charAt(j); // Get the current Character
 				
 				// Create the VBox for the current character
-				VBox charVBox = createEncrypTextVBox(currChar, textFieldHMap);
+				VBox charVBox = createEncrypTextVBox(currChar);
 				
 				// Add VBox to gridpane, (col, row)
 				gameGrid.add(charVBox, j, i);
@@ -199,17 +266,13 @@ public class CryptogramGUIView extends Application {
 	 * 
 	 * @param currChar A character either a encrypted letter or a special
 	 * character.
-	 * @param textFieldHMap A {@code HashMap<Character, ArrayList<TextField>>}
-	 * that holds the keys as encrypted letters and the value is a list of all
-	 * the text field objects that share the same encrypted letter.
 	 * @return A VBox object that contains a text field object on top of a
 	 * label for the currChar.
 	 */
-	private VBox createEncrypTextVBox(char currChar,
-			HashMap<Character, ArrayList<TextField>> textFieldHMap) {
+	private VBox createEncrypTextVBox(char currChar) {
 		
 		// Create the textfield and add it to the Hash Map
-		TextField textBox = createGameBoardTextField(currChar, textFieldHMap);
+		TextField textBox = createGameBoardTextField(currChar);
 		
 		// Create the encrypted label
 		Label encrypCharLabel = new Label(String.valueOf(currChar));
@@ -233,15 +296,11 @@ public class CryptogramGUIView extends Application {
 	 * 
 	 * @param currChar A character either a encrypted letter or a special
 	 * character.
-	 * @param textFieldHMap A {@code HashMap<Character, ArrayList<TextField>>}
-	 * that holds the keys as encrypted letters and the value is a list of all
-	 * the text field objects that share the same encrypted letter.
 	 * @return A TextField object that is set up with center text and if the
 	 * currChar is a special character the text is set and the TextField object
 	 * interaction is disabled.
 	 */
-	private TextField createGameBoardTextField(char currChar,
-			HashMap<Character, ArrayList<TextField>> textFieldHMap) {
+	private TextField createGameBoardTextField(char currChar) {
 		
 		TextField textBox = new TextField(); // Create textbox
 		textBox.setAlignment(Pos.CENTER); // set text alignment to center
@@ -252,8 +311,16 @@ public class CryptogramGUIView extends Application {
 		if (Character.isLetter(currChar)) {
 			
 			// Add the text box to the textFieldHMap
-			ArrayList<TextField> txtFieldList = textFieldHMap.get(currChar);
+			ArrayList<TextField> txtFieldList =this.textfieldHMap.get(currChar);
 			txtFieldList.add(textBox);
+			
+			// Set what the textbox does on an key press
+			textBox.setOnKeyTyped((event) -> {
+				
+				String inputChar = event.getCharacter();
+				textBox.setText(""); // Set text to ""
+				this.processKeyPress(currChar, inputChar);
+				});
 		}
 		
 		// When currChar is not a letter set the text and disable to box
@@ -264,6 +331,43 @@ public class CryptogramGUIView extends Application {
 		
 		return textBox;
 	}
+	
+	// Allow us to intercept the input before it gets processed by default
+	// by default it is a single character
+	private void processKeyPress(char encrypChar, String userGuess) {
+		
+		System.out.println(userGuess);
+		String encryStr = String.valueOf(encrypChar);
+		
+		// Make sure input is a single character
+		if (!this.cryptoControl.isSingleChar(encryStr, userGuess)) {
+			return;
+		}	
+			
+		// Make the user guess a character
+		char userGuessChar = userGuess.charAt(0);
+			
+		// Make sure that input is a letter
+		if (!this.cryptoControl.isLetter(encrypChar, userGuessChar)) {
+			return;	
+		}
+		
+		// Make sure the encryptedStr is an option
+		if (!this.cryptoControl.isReplacementOption(encryStr)) {
+			return;
+		}
+		
+		// Make the replacement
+		boolean didReplace = this.cryptoControl.replaceCommand(
+														encryStr, userGuess);
+		
+		if (!didReplace) {
+			System.out.println("'" + userGuess + "' is already in use."); // Change this to a popup
+			return;
+		}
+	}
+	
+
 	
 
 }

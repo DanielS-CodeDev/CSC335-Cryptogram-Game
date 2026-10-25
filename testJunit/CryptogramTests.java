@@ -494,7 +494,8 @@ class CryptogramTests {
 										CryptogramController(testCryptoModel);
 	
 		char[] testInput = {'a', 'b'}; // Test with true letters
-		assertEquals(true, testCryptoControl.isLetter(testInput));
+		assertEquals(true, 
+						testCryptoControl.isLetter(testInput[0], testInput[1]));
 	}
 	
 	/**
@@ -514,8 +515,9 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 	
-		char[] testInput = {'a', '1', 'b'}; // invalid inputted letters
-		assertEquals(false, testCryptoControl.isLetter(testInput));
+		char[] testInput = {'a', '1'}; // invalid inputted letters
+		assertEquals(false, 
+						testCryptoControl.isLetter(testInput[0], testInput[1]));
 	}
 	
 	/**
@@ -534,8 +536,9 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 	
-		String[] testInput = {"a", "1", "b"}; // test with valid input
-		assertEquals(true, testCryptoControl.isSingleChar(testInput));
+		String[] testInput = {"a", "1"}; // test with valid input
+		assertEquals(true, 
+				testCryptoControl.isSingleChar(testInput[0], testInput[1]));
 	}
 	
 	/**
@@ -555,8 +558,9 @@ class CryptogramTests {
 		CryptogramController testCryptoControl = new 
 										CryptogramController(testCryptoModel);
 	
-		String[] testInput = {"a", "1", "bb"}; // test with invalid input
-		assertEquals(false, testCryptoControl.isSingleChar(testInput));
+		String[] testInput = {"a", "bb"}; // test with invalid input
+		assertEquals(false, 
+				testCryptoControl.isSingleChar(testInput[0], testInput[1]));
 	}
 	
 	/**

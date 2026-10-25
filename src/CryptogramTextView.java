@@ -414,7 +414,7 @@ public class CryptogramTextView {
 	private boolean checkReplaceInput(String[] input) {
 		
 		// Check to see if each String input is a single character
-		if (!cryptoControl.isSingleChar(input)) {
+		if (!cryptoControl.isSingleChar(input[0], input[1])) {
 			System.out.println("Only ENTER one letter.");
 			return false; // means the input is invalid
 		}
@@ -423,7 +423,7 @@ public class CryptogramTextView {
 		String joinedStrArr = String.join("", input);
 		char[] inputCharArr = joinedStrArr.toCharArray();
 		
-		if (!cryptoControl.isLetter(inputCharArr)) {
+		if (!cryptoControl.isLetter(inputCharArr[0], inputCharArr[1])) {
 			System.out.println("Must ENTER a alphabetical letter.");
 			return false; // means the input is invalid
 		}
