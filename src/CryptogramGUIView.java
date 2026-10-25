@@ -92,7 +92,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	 */
 	private Scene createScene(Stage programStage) {
 		
-		this.createMc(); // Create the model and the controller classes
+		this.createMC(); // Create the model and the controller classes
 		
 		// -- Create Window --
 		
@@ -133,7 +133,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * Creates the {@link CryptogramController} and the
 	 * {@link CryptogramModel} classes.
 	 */
-	private void createMc() {
+	private void createMC() {
 		// If the file does not exist do not start the program
 		if (!this.createCryptoModel(0, "quotes.txt")) {
 			return;
@@ -483,7 +483,7 @@ public class CryptogramGUIView extends Application implements Observer {
 	 * and the encryptedString is an option to decrypt if not then that
 	 * encrypted letter answer is replaced with a blank. After all the checking
 	 * the method does make replacement but if the user's guess if already in
-	 * use then the {@link createPopUP(AlertType, String, String)} method is
+	 * use then the {@link createPopUp(AlertType, String, String)} method is
 	 * called to let the user know meaning no replacement occured. Replacement
 	 * is made by calling
 	 * {@link controller.CryptogramController#replaceCommand(String, String)}.

@@ -92,12 +92,12 @@ public class CryptogramTextView {
 	 * 80 character limit per line (text wrapping).
 	 * 
 	 * <p>Uses the
-	 * {@link controller.CryptogramController#lineWrapper(text)} method
+	 * {@link controller.CryptogramController#lineWrapper(String)} method
 	 * on both the encrypted quote and decrypted user progress Strings to make
 	 * an {@code ArrayList<String>} that each element is a line with 80
 	 * characters max. Then the method loops and makes a String with the user
 	 * progress on top and the encrypted quote on the bottom. Since the user
-	 * progress default value is a '_' the {@link #hideDefaultValue(text)}
+	 * progress default value is a '_' the {@link #hideDefaultValue(String)}
 	 * method is called to make the user progress String more presentable.</p>
 	 * 
 	 * @return A String that includes the encrypted quote on top of the
