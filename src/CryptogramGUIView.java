@@ -4,12 +4,14 @@
 
 
 import javafx.application.Application;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
@@ -91,11 +93,13 @@ public class CryptogramGUIView extends Application implements Observer {
 		// Create the right panel
 		VBox rightPanel = createRightPanel();
 		
+		// Inset the right panel (top, right, bottom, left) by 5 pixels
+		BorderPane.setMargin(rightPanel, new Insets(0, 5, 0, 0));
+		
 		// Add the gird pane to the borderLayout (right)
 		borderLayout.setRight(rightPanel);
 				
 		return scene;
-
 	}
 	
 	/**
@@ -113,125 +117,6 @@ public class CryptogramGUIView extends Application implements Observer {
 		
 		// Create the controller
 		this.cryptoControl = new CryptogramController(this.cryptoModel);
-	}
-	
-	
-	private VBox createRightPanel() {
-		
-		// Create VBox for right panel
-		VBox rightPanel = new VBox();
-		
-		// Create New Puzzle Button
-		Button newPuzzButton = createNewPuzzleButton();
-	
-		
-		// Create the hint button
-		Button hintButton = createHintButton();
-		
-		// Create the frequency letters tab
-		HBox freqTab = createFreqColumns();
-		
-		// Get container internal list and add the two components
-		rightPanel.getChildren().addAll(newPuzzButton, hintButton, freqTab);
-		
-		
-		
-		return rightPanel;
-	}
-	
-	/**
-	 * Creates the new puzzle button with the event handler that resets the
-	 * game board by calling {@link #createScene()} when pressed.
-	 * 
-	 * @return A Button object with 'New Puzzle' label and a event handler that
-	 * when the button is pressed it resets the stage.
-	 */
-	private Button createNewPuzzleButton() {
-		Button newPuzzButton = new Button("New Puzzle");
-		
-		// Set the event handler
-		newPuzzButton.setOnAction((event) -> {
-			
-			// Get the scene and stage from the current visible node
-			Scene programScene = (Scene) newPuzzButton.getScene();
-			Stage programStage = (Stage) programScene.getWindow();
-			
-			// Create a new scene and set it
-			programStage.setScene(this.createScene(programStage));
-			});
-		return newPuzzButton;
-	}
-	
-	/**
-	 * Creates the hint button with the event handler that calls the
-	 * {@link controller.CryptogramController#hintCommand()} method.
-	 * 
-	 * <p>If the return of {@link controller.CryptogramController#hintCommand()}
-	 * method is not a ' ' character that means the outputed character was
-	 * misused so {@link #createPopUp} is called to state that a letter is
-	 * misused. The hint button can only work if the game is not over, knowing
-	 * through {@link controller.CryptogramController#isGameOver()} method.</p>
-	 * 
-	 * @return A Button object with 'Hint' label and a event handler that when
-	 * the button is pressed it calls the
-	 * {@link controller.CryptogramController#hintCommand()} method and/or
-	 * creates a pop up with {@link #createPopUp} if a input is misused.
-	 */
-	private Button createHintButton() {
-		Button hintButton = new Button("Hint");
-		
-		// Set the event handler
-		hintButton.setOnAction((event) -> {
-			
-			// If the game is over do not all a hint
-			if (this.cryptoControl.isGameOver()) {
-				return;
-			}
-			
-			char inUseChar = this.cryptoControl.hintCommand(); // Call Hint cmd
-			
-			// If not ' ' means char for hint is misused, send pop up
-			if (inUseChar != ' ') {
-				// Create the pop up message
-				Alert improperInputPopUp = createPopUp(AlertType.INFORMATION, 
-							"HINT", "'" + inUseChar + "' is incorrectly used.");
-				improperInputPopUp.showAndWait(); // show and wait for user
-			}
-			
-		});
-		return hintButton;
-	}
-	
-	private HBox createFreqColumns() {
-		
-		HBox freqTab = new HBox();
-		
-		VBox freqCol1 = createOneFreqColumn(0, 13);
-		VBox freqCol2 = createOneFreqColumn(13, 26);
-		
-		
-		freqTab.getChildren().addAll(freqCol1, freqCol2);
-		
-		return freqTab;
-	}
-	
-	private VBox createOneFreqColumn(int start, int stop) {
-		
-		String alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-		Map<Character, Integer> freqHMap = this.cryptoControl.retrieveEncrypFreq();
-		VBox freqCol = new VBox();
-		
-		for (int i = start; i < stop; ++i) {
-			
-			char currAlphaChar = alpha.charAt(i);
-			
-			String msg = currAlphaChar + " " + freqHMap.get(currAlphaChar);
-			
-			Label pairLabel = new Label(msg);
-			
-			freqCol.getChildren().add(pairLabel);
-		}
-		return freqCol;
 	}
 	
 	
@@ -443,6 +328,9 @@ public class CryptogramGUIView extends Application implements Observer {
 		}
 	}
 	
+	
+	// -- Create the game board --
+	
 	/**
 	 * Fills in the GridPane (gameGrid) by adding a VBox with a text field and
 	 * a label for each character in the encrypted quote.
@@ -598,6 +486,8 @@ public class CryptogramGUIView extends Application implements Observer {
 									"CAN NOT MAKE REPLACEMENT",
 									"'" + userGuess + "' is already in use.");
 			
+			// Set replacement to be default
+			this.cryptoControl.makeReplacement(encrypStr.charAt(0), '_');
 			notOptionAlert.showAndWait(); // show and wait for user
 		}
 	}
@@ -638,7 +528,192 @@ public class CryptogramGUIView extends Application implements Observer {
 		return true;
 	}
 	
-
 	
+	// -- Create the Right Panel -- 
+	
+	/**
+	 * Creates the panel on the right side of the window that includes the
+	 * New Puzzle Button, Hint Button and the Show Freq tab.
+	 * 
+	 * <p>All of the components are stored in a VBox. Method creates the New
+	 * Puzzle button using the {@link #createNewPuzzleButton()} method. It
+	 * creates the hint button using {@link #createHintButton()} method. Lastly,
+	 * it creates the freqTab that holds the encrypted letter frequency and
+	 * the check box that toggles on and off the visibility. Both of those
+	 * components are created using the {@link #createFreqCheckBox()} and
+	 * {@link #createFreqColumns()} methods. The freqTab of pairs is set on
+	 * default to have no visibility.</p>
+	 * 
+	 * @return A Vbox object that holds two Buttons a CheckBox and a Vbox for
+	 * the right hand side of the window.
+	 */
+	private VBox createRightPanel() {
+		
+		// Create VBox for right panel
+		VBox rightPanel = new VBox();
+		
+		// Create New Puzzle Button
+		Button newPuzzButton = this.createNewPuzzleButton();
+	
+		// Create the hint button
+		Button hintButton = this.createHintButton();
+		
+		// Create the frequency letters tab
+		HBox freqTab = this.createFreqColumns();
+		freqTab.setVisible(false); // default visibility
+		
+		// Create freq check box
+		CheckBox freqCheckBox = this.createFreqCheckBox(freqTab);
+		
+		// Get container internal list and add the two components
+		rightPanel.getChildren().addAll(newPuzzButton, hintButton, 
+											freqCheckBox, freqTab);
 
+		return rightPanel;
+	}
+	
+	/**
+	 * Creates the new puzzle button with the event handler that resets the
+	 * game board by calling {@link #createScene()} when pressed.
+	 * 
+	 * @return A Button object with 'New Puzzle' label and a event handler that
+	 * when the button is pressed it resets the stage.
+	 */
+	private Button createNewPuzzleButton() {
+		Button newPuzzButton = new Button("New Puzzle");
+		
+		// Set the event handler
+		newPuzzButton.setOnAction((event) -> {
+			
+			// Get the scene and stage from the current visible node
+			Scene programScene = (Scene) newPuzzButton.getScene();
+			Stage programStage = (Stage) programScene.getWindow();
+			
+			// Create a new scene and set it
+			programStage.setScene(this.createScene(programStage));
+			});
+		return newPuzzButton;
+	}
+	
+	/**
+	 * Creates the hint button with the event handler that calls the
+	 * {@link controller.CryptogramController#hintCommand()} method.
+	 * 
+	 * <p>If the return of {@link controller.CryptogramController#hintCommand()}
+	 * method is not a ' ' character that means the outputed character was
+	 * misused so {@link #createPopUp} is called to state that a letter is
+	 * misused. The hint button can only work if the game is not over, knowing
+	 * through {@link controller.CryptogramController#isGameOver()} method.</p>
+	 * 
+	 * @return A Button object with 'Hint' label and a event handler that when
+	 * the button is pressed it calls the
+	 * {@link controller.CryptogramController#hintCommand()} method and/or
+	 * creates a pop up with {@link #createPopUp} if a input is misused.
+	 */
+	private Button createHintButton() {
+		Button hintButton = new Button("Hint");
+		
+		// Set the event handler
+		hintButton.setOnAction((event) -> {
+			
+			// If the game is over do not all a hint
+			if (this.cryptoControl.isGameOver()) {
+				return;
+			}
+			
+			char inUseChar = this.cryptoControl.hintCommand(); // Call Hint cmd
+			
+			// If not ' ' means char for hint is misused, send pop up
+			if (inUseChar != ' ') {
+				// Create the pop up message
+				Alert improperInputPopUp = createPopUp(AlertType.INFORMATION, 
+							"HINT", "'" + inUseChar + "' is incorrectly used.");
+				improperInputPopUp.showAndWait(); // show and wait for user
+			}
+			
+		});
+		return hintButton;
+	}
+	
+	/**
+	 * Creates the frequency check box with event handler that turns on and off
+	 * the HBox freqTab.
+	 * 
+	 * @param freqTab A HBox object that has both 13 encrypted frequency letter
+	 * pairs.
+	 * @return A CheckBox Object with the 'Show Freq' label and a event handle
+	 * that turns on and off the freqTab HBox.
+	 */
+	private CheckBox createFreqCheckBox(HBox freqTab) {
+		CheckBox freqCheckBox = new CheckBox("Show Freq");
+		
+		// Set the event handler
+		freqCheckBox.setOnAction((event) -> {
+			
+			// When the box is selected turn of the freqTab
+			if (freqCheckBox.isSelected()) {
+				freqTab.setVisible(true);
+			}
+			else {
+				freqTab.setVisible(false);
+			}
+			
+		});
+		return freqCheckBox;
+	}
+	
+	/**
+	 * Creates a HBox that holds two 13 letter pair columns of encrypted letter
+	 * frequency.
+	 * 
+	 * <p>Method calls {@link #createOneFreqColumn()} to create one 13 pair
+	 * of encrypted letter frequency Vbox.</p>
+	 * 
+	 * @return A HBox that contains two VBoxs with 13 letter pairs of encrypted
+	 * letter frequency.
+	 */
+	private HBox createFreqColumns() {
+		HBox freqTab = new HBox(25); // create the HBox
+		
+		// Create the two columns (13 pairs each)
+		VBox freqCol1 = createOneFreqColumn(0, 13);
+		VBox freqCol2 = createOneFreqColumn(13, 26);
+		
+		// Add the VBoxs to the HBox then return the HBox
+		freqTab.getChildren().addAll(freqCol1, freqCol2);
+		return freqTab;
+	}
+	
+	/**
+	 * Creates one encrypted letter frequency column that has 13 pairs.
+	 * 
+	 * <p>Loops over the alphabet using start and stop. Creates a label for
+	 * each pair and gets a frequency HashMap from
+	 * {@link controller.CryptogramController#retrieveEncrypFreq()} method.</p>
+	 * 
+	 * @param start A integer that is inclusive where to start looping in the
+	 * alphabet (0 indexed).
+	 * @param stop A integer that is exclusive where to stop looping in the
+	 * alphabet (0 indexed).
+	 * @return A VBox object that includes 13 encrypted letter frequency pair
+	 * Label objects.
+	 */
+	private VBox createOneFreqColumn(int start, int stop) {
+		String alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		VBox freqCol = new VBox();
+		
+		// Get the encrypted letter frequency map
+		Map<Character, Integer> freqHMap = 
+										this.cryptoControl.retrieveEncrypFreq();
+		
+		for (int i = start; i < stop; ++i) {
+			char currAlphaChar = alpha.charAt(i); // Get alpha letter
+			
+			// Create freq pair with a Label then add it to the VBox
+			String msg = currAlphaChar + " " + freqHMap.get(currAlphaChar);
+			Label pairLabel = new Label(msg);
+			freqCol.getChildren().add(pairLabel);
+		}
+		return freqCol;
+	}
 }
