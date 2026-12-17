@@ -1,6 +1,8 @@
 
 # CSC 335 Project 4: Cryptogram GUI
 
+Note: This is a school assignment spec.
+
 
 Project Description
 ===================
